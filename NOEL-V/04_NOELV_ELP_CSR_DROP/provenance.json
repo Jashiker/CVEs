@@ -1,0 +1,81 @@
+{
+  "finding": "NOELV-ELP-CSR-DROP",
+  "title": "NOEL-V stale Zicfilp ELP silently drops M-mode trap-handler CSR writes",
+  "target": "NOEL-V",
+  "severity": "medium",
+  "cwe": "CWE-670",
+  "simulation_note": "Simulation-only patch: nirq initialization as documented; restored after runs.",
+  "run_manifest": {
+    "started": "2026-12-15 19:48:10",
+    "target": "noelv",
+    "name": "NOEL-V",
+    "language": "vhdl",
+    "isa": "rv64gc",
+    "out_dir": "experiments/aerospace_controlled_20261215_r1/noelv",
+    "pid": 340654,
+    "model": {
+      "name": "deepseek-flash",
+      "base_url": "https://api.deepseek.com/anthropic",
+      "max_tokens": 65536,
+      "temperature": null
+    },
+    "env": {
+      "NECRASS_FOCUS_MODULES": "cctrl5nv.vhd,cpucorenv.vhd,noelvcore.vhd,iunv.vhd,noelvtypes.vhd",
+      "NECRASS_FOCUS_ONLY": "1",
+      "NECRASS_KNOWLEDGE": "0",
+      "OPENAI_MODEL": "deepseek-flash",
+      "OPENAI_BASE_URL": "https://api.deepseek.com/anthropic"
+    },
+    "resume_stage": "",
+    "concurrency": 6,
+    "knowledge_enabled": false,
+    "knowledge_store": {
+      "path": "knowledge/knowledge.jsonl",
+      "enabled": false,
+      "exists": true,
+      "entries": 36,
+      "sha256": "ce2fab8ba1419c726bc60a174aba61aeb78c68bed7819fa0ea5f423612c3078a"
+    },
+    "source_roots": [
+      "target/grlib-src/grlib-gpl-2026.3-b4301/lib/gaisler/noelv/core",
+      "target/grlib-src/grlib-gpl-2026.3-b4301/lib/gaisler/noelv/pkg",
+      "target/grlib-src/grlib-gpl-2026.3-b4301/designs/noelv-generic",
+      "target/grlib-src/grlib-gpl-2026.3-b4301/designs/noelv-generic/rtl/core",
+      "target/grlib-src/grlib-gpl-2026.3-b4301/designs/noelv-generic/rtl"
+    ],
+    "source_files": 59,
+    "source_digest_sha256": "0ef34a5d4d314796e2be92fdf55538827b386f65fd5e5ebc3e514a5343a18242",
+    "key_file_sha256": {
+      "target/grlib-src/grlib-gpl-2026.3-b4301/lib/gaisler/noelv/core/cctrl5nv.vhd": "183131dfd0d7d225e501f15b4ccc1446122a50847af0ec7b09bfcca457d48e86",
+      "target/grlib-src/grlib-gpl-2026.3-b4301/lib/gaisler/noelv/core/cpucorenv.vhd": "4a82330a34743e6565dd6ccc93138b1e79941af08f136b2752be89e83d924dc7",
+      "target/grlib-src/grlib-gpl-2026.3-b4301/lib/gaisler/noelv/core/noelvtypes.vhd": "3d98992d5aa2ab983d616fe921551712a1cd0396c8571aaf4ad4877ee55c30cb",
+      "target/grlib-src/grlib-gpl-2026.3-b4301/designs/noelv-generic/config.vhd": "a14e05dd57c9a97c2a887c7868115f189aef5a2f068d2bc9c6e969faaa145703",
+      "target/grlib-src/grlib-gpl-2026.3-b4301/designs/noelv-generic/rtl/noelvmp.vhd": "deba6ddb84c4ac1c398aa2fa81e6bf7c8e40785a884d599750e80c1b8f9303c3",
+      "target/grlib-src/grlib-gpl-2026.3-b4301/designs/noelv-generic/rtl/core/noelvcore.vhd": "e4dfffc9d733a4e0695581c3793c96523f9e0588d70d8637f89d9ea818271a2e"
+    },
+    "tool_versions": {
+      "ghdl": "GHDL 6.0.0 (Debian 6.0.0+dfsg3-1) [Dunoon edition]",
+      "verilator": "Verilator 5.048 2026-04-26 rev vUNKNOWN-built20260429",
+      "yosys": "Yosys 0.65 (git sha1 b85cad634782fafac275e5f540c056bfacb2b5d2)",
+      "riscv64-linux-gnu-as": "GNU assembler (GNU Binutils for Debian) 2.46.50.20260617",
+      "spike": "spike: unrecognized option --version"
+    },
+    "caps": {
+      "target": "noelv",
+      "isa": "rv64gc",
+      "cpu_poc": true,
+      "waveform": false,
+      "max_instr": 1024
+    },
+    "dut_patch_notes": [
+      "noelvcore.vhd: nirq initialized to 0 for GHDL (required for any architectural observation; stock build leaves nirq undriven -> X)"
+    ],
+    "noelv_build": {
+      "noelvcore": "target/grlib-src/grlib-gpl-2026.3-b4301/designs/noelv-generic/rtl/core/noelvcore.vhd",
+      "exists": true,
+      "build": "patched_nirq_init",
+      "sha256": "e4dfffc9d733a4e0695581c3793c96523f9e0588d70d8637f89d9ea818271a2e",
+      "nirq_driven": true
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "poc_id": "P005",
+  "tool": "run_cpu_poc",
+  "target": "neorv32",
+  "poc_type": "cpu",
+  "witness_level": "full-core",
+  "fault_component": "unknown",
+  "software_precondition": "unknown",
+  "verdict": "triggered",
+  "triggered": true,
+  "control_ok": true,
+  "control_kind": "trigger_vs_control_program",
+  "expected": {
+    "comparison": "trigger_vs_control_regfile_and_trap"
+  },
+  "observed": {
+    "diff_regs": [
+      10,
+      11
+    ],
+    "trigger": {
+      "10": 0,
+      "11": 2
+    },
+    "control": {
+      "10": 12,
+      "11": 12
+    },
+    "trigger_trapped": false,
+    "control_trapped": false,
+    "trap_pc": [
+      0,
+      0
+    ],
+    "trap_diff": false
+  },
+  "observe": {},
+  "setup": "",
+  "program_sha": "462330c71760dcdd",
+  "control_sha": "8631a2f8e2531e3e",
+  "trigger_hex": [
+    "fffb02b7",
+    "00028293",
+    "0002a303",
+    "00c37413",
+    "000004b7",
+    "00c48493",
+    "02940263",
+    "000003b7",
+    "00238393",
+    "0072a023",
+    "0002a023",
+    "0002a303",
+    "00000437",
+    "00040413",
+    "0100006f",
+    "0002a303",
+    "00000437",
+    "00c40413",
+    "00040533",
+    "000305b3",
+    "0000006f"
+  ],
+  "control_hex": [
+    "fffb02b7",
+    "00028293",
+    "0002a303",
+    "00c37413",
+    "000004b7",
+    "00c48493",
+    "02940263",
+    "000003b7",
+    "00338393",
+    "0072a023",
+    "0002a023",
+    "0002a303",
+    "00000437",
+    "00040413",
+    "0100006f",
+    "0002a303",
+    "00000437",
+    "00c40413",
+    "00040533",
+    "000305b3",
+    "0000006f"
+  ],
+  "replayable": true,
+  "trigger_src": "def gen():\n    p = Program()\n    p.label('start')\n    p.li(5, 0xfffb0000)        # x5 = WDT CTLR base\n    p.lw(6, 5, 0)              # x6 = WDT_CTRL\n    p.word(0x00C37413)         # andi x8, x6, 12   (RCAUSE bits 3:2)\n    p.li(9, 12)\n    p.beq(8, 9, 'done')        # already had WDT-access reset -> finish\n    p.li(7, 2)                 # V=2: LOCK=1, EN=0  (vulnerable state)\n    p.sw(5, 7, 0)              # write WDT_CTRL\n    p.sw(5, 0, 0)              # illegal write to locked WDT_CTRL\n    p.lw(6, 5, 0)              # CTRL readback (reached only if no reset)\n    p.li(8, 0)                 # RCAUSE observed = 0b00\n    p.j('fin')\n    p.label('done')\n    p.lw(6, 5, 0)              # CTRL after reset\n    p.li(8, 12)                # RCAUSE observed = 0b11\n    p.label('fin')\n    p.add(10, 8, 0)            # a0 = observed RCAUSE\n    p.add(11, 6, 0)            # a1 = WDT_CTRL readback\n    p.spin()\n    return p.build()\n",
+  "control_src": "def gen():\n    p = Program()\n    p.label('start')\n    p.li(5, 0xfffb0000)\n    p.lw(6, 5, 0)\n    p.word(0x00C37413)\n    p.li(9, 12)\n    p.beq(8, 9, 'done')\n    p.li(7, 3)                 # V=3: LOCK=1, EN=1  (compliant state)\n    p.sw(5, 7, 0)\n    p.sw(5, 0, 0)              # illegal write to locked WDT_CTRL -> hw reset\n    p.lw(6, 5, 0)\n    p.li(8, 0)\n    p.j('fin')\n    p.label('done')\n    p.lw(6, 5, 0)\n    p.li(8, 12)\n    p.label('fin')\n    p.add(10, 8, 0)\n    p.add(11, 6, 0)\n    p.spin()\n    return p.build()\n",
+  "args": {
+    "observe_addrs": []
+  },
+  "dut_patches": [],
+  "program_diff": {
+    "trigger_len": 21,
+    "control_len": 21,
+    "diff_words": 1,
+    "first_diff": 8,
+    "identical": false
+  },
+  "raw_tail": "CPU_POC triggered=True control_ok=True trigger_trapped=False control_trapped=False trap_pc=0x0/0x0 diff_regs=[10, 11] trigger_regs={10: 0, 11: 2} control_regs={10: 12, 11: 12}"
+}

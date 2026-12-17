@@ -1,0 +1,96 @@
+{
+  "poc_id": "P002",
+  "tool": "run_cpu_poc",
+  "target": "neorv32",
+  "poc_type": "cpu",
+  "witness_level": "full-core",
+  "fault_component": "unknown",
+  "software_precondition": "unknown",
+  "verdict": "triggered",
+  "triggered": true,
+  "control_ok": true,
+  "control_kind": "trigger_vs_control_program",
+  "expected": {
+    "comparison": "trigger_vs_control_regfile_and_trap"
+  },
+  "observed": {
+    "diff_regs": [
+      9,
+      14,
+      8,
+      6
+    ],
+    "trigger": {
+      "9": 291,
+      "14": 0,
+      "8": 0,
+      "6": 1192962,
+      "5": 4294639616
+    },
+    "control": {
+      "9": 1110,
+      "14": 3,
+      "8": 3,
+      "6": 1192963,
+      "5": 4294639616
+    },
+    "trigger_trapped": false,
+    "control_trapped": false,
+    "trap_pc": [
+      0,
+      0
+    ],
+    "trap_diff": false
+  },
+  "observe": {},
+  "setup": "",
+  "program_sha": "35ad40b29621f463",
+  "control_sha": "54f98a6c7264a92d",
+  "trigger_hex": [
+    "fffb02b7",
+    "0002a403",
+    "00245413",
+    "00347713",
+    "02041063",
+    "00123337",
+    "40230313",
+    "0062a023",
+    "0062a023",
+    "0002a223",
+    "12300493",
+    "0000006f",
+    "45600493",
+    "0000006f"
+  ],
+  "control_hex": [
+    "fffb02b7",
+    "0002a403",
+    "00245413",
+    "00347713",
+    "02041063",
+    "00123337",
+    "40330313",
+    "0062a023",
+    "0062a023",
+    "0002a223",
+    "12300493",
+    "0000006f",
+    "45600493",
+    "0000006f"
+  ],
+  "replayable": true,
+  "trigger_src": "def gen():\n    p = Program()\n    # TRIGGER: enter LOCK=1,EN=0 (CTRL=0x00123402) then illegal locked CTRL write + wrong password\n    p.word(0xfffb02b7)  # 0x00 lui x5,0xfffb0\n    p.word(0x0002a403)  # 0x04 lw x8,0(x5)    read CTRL (RCAUSE)\n    p.word(0x00245413)  # 0x08 srli x8,x8,2\n    p.word(0x00347713)  # 0x0c andi x14,x8,3  x14=RCAUSE\n    p.word(0x02041063)  # 0x10 bne x14,x0,+32 -> 0x30 (reset observed)\n    p.word(0x00123337)  # 0x14 lui x6,0x00123\n    p.word(0x40230313)  # 0x18 addi x6,x6,0x402 -> timeout=0x1234, EN=0, LOCK=1\n    p.word(0x0062a023)  # 0x1c sw x6,0(x5)    lock disabled WDT\n    p.word(0x0062a023)  # 0x20 sw x6,0(x5)    illegal write to locked CTRL\n    p.word(0x0002a223)  # 0x24 sw x0,4(x5)    wrong password to RESET\n    p.word(0x12300493)  # 0x28 addi x9,x0,0x123 (BUG: no reset)\n    p.word(0x0000006f)  # 0x2c j .\n    p.word(0x45600493)  # 0x30 addi x9,x0,0x456 (reset observed)\n    p.word(0x0000006f)  # 0x34 j .\n    return p.build()\n",
+  "control_src": "def gen():\n    p = Program()\n    # CONTROL: identical but EN=1 (CTRL=0x00123403) -> illegal access reset fires\n    p.word(0xfffb02b7)  # 0x00 lui x5,0xfffb0\n    p.word(0x0002a403)  # 0x04 lw x8,0(x5)    read CTRL (RCAUSE)\n    p.word(0x00245413)  # 0x08 srli x8,x8,2\n    p.word(0x00347713)  # 0x0c andi x14,x8,3  x14=RCAUSE\n    p.word(0x02041063)  # 0x10 bne x14,x0,+32 -> 0x30 (reset observed)\n    p.word(0x00123337)  # 0x14 lui x6,0x00123\n    p.word(0x40330313)  # 0x18 addi x6,x6,0x403 -> timeout=0x1234, EN=1, LOCK=1\n    p.word(0x0062a023)  # 0x1c sw x6,0(x5)    lock+enable WDT\n    p.word(0x0062a023)  # 0x20 sw x6,0(x5)    illegal write to locked CTRL\n    p.word(0x0002a223)  # 0x24 sw x0,4(x5)    wrong password to RESET\n    p.word(0x12300493)  # 0x28 addi x9,x0,0x123\n    p.word(0x0000006f)  # 0x2c j .\n    p.word(0x45600493)  # 0x30 addi x9,x0,0x456 (reset observed)\n    p.word(0x0000006f)  # 0x34 j .\n    return p.build()\n",
+  "args": {
+    "observe_addrs": []
+  },
+  "dut_patches": [],
+  "program_diff": {
+    "trigger_len": 14,
+    "control_len": 14,
+    "diff_words": 1,
+    "first_diff": 6,
+    "identical": false
+  },
+  "raw_tail": "CPU_POC triggered=True control_ok=True trigger_trapped=False control_trapped=False trap_pc=0x0/0x0 diff_regs=[9, 14, 8, 6] trigger_regs={9: 291, 14: 0, 8: 0, 6: 1192962, 5: 4294639616} control_regs={9: 1110, 14: 3, 8: 3, 6: 1192963, 5: 4294639616}"
+}

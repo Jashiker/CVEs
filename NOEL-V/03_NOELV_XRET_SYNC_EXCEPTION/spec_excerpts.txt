@@ -1,0 +1,55 @@
+# spec_extra/riscv_priv_machine_25d24b1f.adoc
+# sha256=f254e9ef826a4dd4ebf96d4dc80bdc3d320d02eb0808037dde598924ef599958
+--- lines 1705-1715 ---
+1705: used as a valid `pc` or effective address.
+1706: ====
+1707: 
+1708: [#norm:mepc_op]#When a trap is taken into M-mode, `mepc` is written with the virtual
+1709: address of the instruction that was interrupted or that encountered the
+1710: exception. Otherwise, `mepc` is never written by the implementation,
+1711: though it may be explicitly written by software.#
+1712: 
+1713: [[norm:mepc_enc_img]]
+1714: .Machine exception program counter register.
+1715: include::images/bytefield/mepcreg.edn[]
+--- lines 1720-1728 ---
+1720: [#norm:mcause_sz_acc]#The `mcause` register is an MXLEN-bit read-write register# formatted as
+1721: shown in <<norm:mcause_enc_img>>. [#norm:mcause_mandatory]#The `mcause` register must be implemented.#
+1722: [#norm:mcause_op]#When a trap is taken into
+1723: M-mode, `mcause` is written with a code indicating the event that
+1724: caused the trap. Otherwise, `mcause` is never written by the
+1725: implementation, though it may be explicitly written by software.#
+1726: 
+1727: [#norm:mcause_intr_op]#The Interrupt bit in the `mcause` register is set if the trap was
+1728: caused by an interrupt.#
+--- lines 2635-2645 ---
+2635: [#norm:ecall_ebreak_epc_value]#ECALL and EBREAK cause the receiving privilege mode’s `epc` register to
+2636: be set to the address of the ECALL or EBREAK instruction itself, _not_
+2637: the address of the following instruction.#
+2638: [#norm:ecall_ebreak_no_minstret_inc]#As ECALL and EBREAK cause
+2639: synchronous exceptions, they are not considered to retire, and should
+2640: not increment the `minstret` CSR.#
+2641: 
+2642: [[otherpriv]]
+2643: ==== Trap-Return Instructions
+2644: 
+2645: Instructions to return from trap are encoded under the PRIV minor
+--- lines 2890-2900 ---
+2890: that can be flexibly divided between cacheable and uncacheable uses).
+2891: [#norm:pma_chk_paddr]#PMAs are checked for any access to physical memory, including accesses
+2892: that have undergone virtual to physical memory translation.# To aid in
+2893: system debugging, we strongly recommend that, where possible, RISC-V
+2894: processors precisely trap physical memory accesses that fail PMA checks.
+2895: [#norm:pma_precise_recom]#Precisely trapped PMA violations manifest as instruction, load, or store
+2896: access-fault exceptions, distinct from virtual-memory page-fault exceptions.#
+2897: [#norm:pma_imprecise_ok]#Precise PMA traps might not always be possible, for example,
+2898: when probing a legacy bus architecture that uses access failures as part
+2899: of the discovery mechanism. In this case, error responses from
+2900: peripheral devices will be reported as imprecise bus-error interrupts.#
+--- lines 3338-3342 ---
+3338: default has full permissions.
+3339: 
+3340: [#norm:pmp_violation_precise_trap]#PMP violations are always trapped precisely at the processor.#
+3341: 
+3342: ==== Physical Memory Protection CSRs
+

@@ -1,0 +1,215 @@
+# affected source excerpt: target/grlib-src/grlib-gpl-2026.3-b4301/lib/gaisler/noelv/core/cctrl5nv.vhd
+# sha256=183131dfd0d7d225e501f15b4ccc1446122a50847af0ec7b09bfcca457d48e86
+309: 
+310:   -- Guest (or actual when no hypervisor) physical address MSB.
+311:   -- For now this assumes that supervisor and hypervisor
+312:   -- page table types are always the "same" and fixed.
+313:   function gpa_msb return integer is
+322:   -- MSB for TLB lookup address.
+323:   -- This can be a virtual address, or a guest physical address when hypervisor.
+324:   -- For now this assumes that supervisor and hypervisor
+325:   -- page table typers are always the "same" and fixed.
+326:   function gva_msb return integer is
+862:     pma => pma_unused
+863:     );
+864:   constant tlbent_empty: tlbent := (
+865:     valid => '0', ctx => (others => '0'), mask => (others => '0'), --mask1 => '0', mask2 => '0', mask3 => '0',
+866:     vaddr => (others => '0'),
+884:     pma => pma_unused
+885:     );
+886:   constant tlb_def1: tlbentarr(1 to TLBNUMMAX-1) := (others => tlbent_empty);
+887:   constant tlb_def: tlbentarr(0 to TLBNUMMAX-1) := tlbent_defmap & tlb_def1;
+888: 
+1129:     d2su: std_ulogic;
+1130:     d2m : std_ulogic;
+1131:     d2sum : std_ulogic;
+1132:     d2mxr : std_ulogic;
+1133:     d2vmxr : std_ulogic;
+1134:     d2mode : mode_t;
+1135:     d2ctx: std_logic_vector(ctxbits-1 downto 0);
+1159:     d1su: std_ulogic;
+1160:     d1m : std_ulogic;
+1161:     d1sum : std_ulogic;
+1162:     d1mxr : std_ulogic;
+1163:     d1vmxr : std_ulogic;
+1164:     d1mode : mode_t;
+1165:     d1ctx: std_logic_vector(ctxbits-1 downto 0);
+1278:     h_x         : std_ulogic;
+1279:     h_ls        : std_ulogic;
+1280:     h_mxr       : std_ulogic;
+1281:     h_vmxr      : std_ulogic;
+1282:     h_hx        : std_ulogic;
+1283:     h_cause     : word2;                            -- 00 - PT walk, 01 - PTE area
+1330:       mmuaddr => (others => '0'),
+1331:       itlb => tlb_def(0  to itlbnum-1), dtlb => tlb_def(0 to dtlbnum-1),
+1332:       tlbflush => '0', newent => tlbent_empty, mmuerr => mmctrl_fs_zero,
+1333:       curerrclass => "00", newerrclass => "00",
+1334:       itlbpmru => (others => '0'), dtlbpmru => (others => '0'),
+1335:       tlbupdate => '0', diag_tlbentry => tlbent_empty, diag_tlbpmru => (others => '0'),
+1336:       itagpipe => (others => (others => '0')), dtagpipe => (others => (others => '0')),
+1337:       i2pc => (others => '0'), i2paddr => (others => '0'),
+1362:       d2size => "00", d2asi => "00000000", d2specialasi => '0', d2forcemiss => '0', d2su => '0',
+1363:       -- RISCV
+1364:       d2m => '0', d2sum => '0', d2mxr => '0', d2vmxr => '0', d2mode => (others => '0'),
+1365:       d2ctx => (others => '0'), d2hx => '0', d2ss => '0', d2pbmt => "00",
+1366:       --
+1372:       d1asi => "00000000", d1su => '0',
+1373:       -- RISCV
+1374:       d1m => '0', d1sum => '0', d1mxr => '0', d1vmxr => '0', d1mode => (others => '0'),
+1375:       d1ctx => (others => '0'), d1ctx_repl => (others => '0'), d1hx => '0', d1ss => '0',
+1376:       --
+1412:       h_addr => (others => '0'), h_addr_repl => (others => '0'),
+1413:       h_ctx_repl => (others => '0'),
+1414:       h_do => '0', h_v => '0', h_x => '0', h_ls => '0', h_mxr => '0', h_vmxr => '0', h_hx => '0',
+1415:       h_cause => (others => '0'), h_w => '0', h_modded => '0', h_pmp_no_w => '0', h_pmp_no_x => '0',
+1416:       addrhyper => (others => '0'), itypehyper => (others => '0'), dtypehyper => (others => '0'),
+1417:       hnewent => tlbent_empty,
+1418:       top_check_pa => false, top_zero => false,
+1419:       dbg => (others => '0'),
+1922: 
+1923:     --  impure
+1924:     function permitted(x        : std_logic;     -- 1 - execute access
+1925:                        su       : std_logic;     -- 1 - S access
+1926:                        w        : std_logic;     -- 1 - write access
+1930:                        h_r      : std_logic;     -- Hypervisor allows R
+1931:                        pmp_no_x : std_logic;     -- PMP blocks X
+1932:                        sum      : std_logic;     -- S access as if U
+1933:                        mxr      : std_logic;     -- Allow R if X
+1934:                        vmxr     : std_logic;     -- V allow R if X
+1935:                        hx       : std_logic;     -- Allow R _only_ if X
+1936:                        ss       : std_logic := '0';  -- Shadow stack access
+1958:           if ss = '1' then
+1959:             return (su = '0' and data(rv_pte_u) = '1') or
+1960:                    (su = '1' and (data(rv_pte_u + 1) = '1' or sum = '1'));
+1961:           end if;
+1962:           -- Shadow stack marking allows any read
+1970:       end if;
+1971:       acc  := rv_ft_acc_resolve("" & w & x & su, data, modified);
+1972:       if sum = '0' then
+1973:         ok := acc(1) = '0';   -- acc(1) is normal check.
+1974:       else
+1975:         ok := acc(0) = '0';   -- acc(0) is check assuming SUM.
+1976:       end if;
+1977:       -- Special case when MXR read.
+1978:       -- acc(2) is checked for read access and X or R allowed.
+1979:       -- Check here for correct mode (including SUM bit and supervisor (passed in)).
+1980:       -- [V]MXR does not affect shadow stack accesses.
+1981:       if (mxr = '1' or (ext_h = 1 and (vmxr = '1' and h_r = '1'))) and
+1982:          pmp_r = '1' and
+1983:          ((su = '0' and data(rv_pte_u) = '1') or
+1984:           (su = '1' and (data(rv_pte_u + 1) = '1' or sum = '1'))) then
+1985:         -- ok := ok or (acc(2) = '0');
+1986:         ok := ok or (x = '0' and w = '0' and (data(rv_pte_x) = '1' or pmp_no_x = '1'));
+
+# affected source excerpt: target/grlib-src/grlib-gpl-2026.3-b4301/lib/gaisler/noelv/core/iunv.vhd
+# sha256=4dc4b4b39219bd2e7676121e98d73d2e21a8d15d8e40cce58196269d90bbd736
+157:     imsic             : integer range 0  to 1;        -- IMSIC implemented
+158:     -- Extensions
+159:     ext_capability    : integer range 0  to 1;        -- NOEL-V capability CSRs available
+160:     ext_diagnostics   : integer range 0  to 1;        -- NOEL-V diagnostic instructions
+161:     ext_hwassert      : integer range 0  to 1;        -- NOEL-V Harware Asserts Enabled
+640:     misa_w_masked(ISA_EXTENSION'range) := misa_w(ISA_EXTENSION'range) and ISA_EXTENSION;
+641: 
+642:     -- It cannot be allowed to set higher XLEN than what is available!
+643:     -- (Actually allowing XLEN changes is a different matter.)
+644:     case XLEN is
+1133:     cbo         : std_logic_vector(3 downto 0);
+1134:     vms         : word3;       -- 1xx - V, x00 - U, x01 - S, x11 - M (also x1x - rs2=x0, xx1 - rs1=x0)
+1135:     sum         : std_ulogic;
+1136:     mxr         : std_ulogic;
+1137:     vmxr        : std_ulogic;
+1138:     hx          : std_ulogic;
+1139:     ss          : std_ulogic;
+1152:     cbo    => (others => '0'),
+1153:     vms    => (others => '0'),
+1154:     sum    => '0',
+1155:     mxr    => '0',
+1156:     vmxr   => '0',
+1157:     hx     => '0',
+1158:     ss     => '0'
+1329:     alu         : alu_pair_type;                -- Late ALUs record
+1330:     spec_ld     : std_ulogic;                   -- Speculative load operation flag
+1331:     lpad        : std_ulogic;                   -- CFI landing pad (not necessarily LPAD instruction)
+1332:     lpad_fail   : std_ulogic;                   -- CFI landing pad failed to match
+1333:     rasi        : nv_ras_in_type;               -- Speculative RAS record
+1334:     trig        : trig_type;                    -- Trigger with debug actions
+1336:     wpnull      : std_ulogic;                   -- Prevents mcontrol6 watchpoint from matching
+1337:     is_wfi      : std_ulogic;                   -- Instruction is WFI and it is valid
+1338:     nmirq       : nmirq_type;                -- Non-Maskable Resumable Interrupts
+1339:   end record;
+1340:   constant memory_reg_rst : memory_reg_type := (
+1357:     alu          => (others => alu_none),
+1358:     spec_ld      => '0',
+1359:     lpad         => '0',
+1360:     lpad_fail    => '0',
+1361:     rasi         => nv_ras_in_none,
+1362:     trig         => trig_none,
+1402:     spec_ld        : std_ulogic;                   -- Speculative load operation flag
+1403:     popchkpreforw  : word2;                        -- CFI SSPOPCHK preforward information
+1404:     lpad           : std_ulogic;                   -- CFI landing pad (not necessarily LPAD instruction)
+1405:     lpad_fail      : std_ulogic;                   -- CFI landing pad failed to match
+1406:     rstate         : core_state;                   -- Core state
+1407:     rasi           : nv_ras_in_type;               -- Speculative RAS record
+1414:     int            : lanes_type;                   -- Interrupt on instruction
+1415:     irqcause       : cause_type;                   -- Interrupt cause
+1416:     nmirq          : nmirq_type;                   -- Pending Resumable Non-Maskable Interrupts
+1417:     aia_vti        : std_ulogic;                   -- Virtual interrupt generated through hvictl when vti=1
+1418:     nmirqpend      : std_ulogic;                   -- RNMI interrupt pending
+1461:     spec_ld        => '0',
+1462:     popchkpreforw  => (others => '0'),
+1463:     lpad           => '0',
+1464:     lpad_fail      => '0',
+1465:     rstate         => run,
+1466:     rasi           => nv_ras_in_none,
+2361:   end;
+2362: 
+2363:   -- Assumes it is already known that inst is a CSR instruction.
+2364:   function csr_read_only(r : registers; stage : stage_type) return boolean is
+2365:     variable c : pipeline_ctrl_type := ctrl(r, stage, csr_lane);
+2384:   end;
+2385: 
+2386:   -- Assumes it is already known that inst is a CSR instruction.
+2387:   function csr_write_only(r : registers; stage : stage_type) return boolean is
+2388:     variable c : pipeline_ctrl_type := ctrl(r, stage, csr_lane);
+2391:   end;
+2392: 
+2393:   -- Assumes it is already known that inst is a CSR instruction.
+2394:   function csr_immediate(r : registers; stage : stage_type) return boolean is
+2395:     variable c      : pipeline_ctrl_type := ctrl(r, stage, csr_lane);
+2396:     variable funct3 : funct3_type        := funct3(c.inst);
+2397:   begin
+2398:     -- Since CSR instruction is assumed, the following is equivalent to
+2399:     -- funct3 = I_CSRRWI or funct3 = I_CSRRSI or funct3 = I_CSRRCI
+2400:     return get_hi(funct3) = '1';
+2740:     variable code       : std_logic_vector(2 downto 0) := "000";
+2741: 
+2742:     -- Helper functions
+2743:     function lane_has_jalr(r_wb : writeback_reg_type; l : lanes_range) return boolean is
+2744:     begin
+3358:         end if;
+3359:       when CSR_MISA           => csr := csr_file.misa;
+3360:         -- Should NOEL-V extension availability not be visible?
+3361:         -- (Useful for simulation comparisons.)
+3362:         if show_misa_x = 0 then
+3373:       -- Machine Trap Handling
+3374:       when CSR_MSCRATCH       => csr := csr_file.mscratch;
+3375:       when CSR_MEPC           =>
+3376:         csr := csr_file.mepc;
+3377:         if ext_c = 1 and ISA_CONTROL(c_ctrl) = '1' and csr_file.misa(c_ctrl) = '0' then
+3378:           csr(1) := '0';
+3379:         end if;
+3380:       when CSR_MCAUSE         => csr := cause2wordx(csr_file.mcause);
+3381:       when CSR_MTVAL          => csr := csr_file.mtval;
+3382:       when CSR_MIP            => csr := csr_file.mip;
+3383:       when CSR_MIPH           =>
+3449:         end if;
+3450:       when CSR_MTINST         => csr := csr_file.mtinst;
+3451:       when CSR_MTVAL2         => csr := csr_file.mtval2;
+3452:       when CSR_MENVCFG        => csr := to_envcfg(csr_file.menvcfg);
+3453:       when CSR_MENVCFGH       =>
+3535:           csr(19)             := csr_file.dcsr.cetrig;
+3536:         end if;
+3537:         csr(18)               := csr_file.dcsr.pelp;
+3538:         if h_en then
+3539:           csr(17)             := csr_file.dcsr.ebreakvs;
+

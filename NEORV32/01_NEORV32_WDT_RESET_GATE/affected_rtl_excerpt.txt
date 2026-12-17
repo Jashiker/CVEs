@@ -1,0 +1,44 @@
+# affected source excerpt: target/neorv32-src/neorv32-main/rtl/core/neorv32_wdt.vhd
+# sha256=25a2ea5d7f23b049b8587c1b182041d1a21b7de3cebfd37884577a2ef6e92f93
+60:   signal cnt            : std_ulogic_vector(23 downto 0); -- timeout counter
+61:   signal hw_rst_timeout : std_ulogic; -- trigger reset because of timeout
+62:   signal hw_rst_access  : std_ulogic; -- trigger reset because of illegal access if locked
+63:   signal reset_cause    : std_ulogic_vector(1 downto 0); -- cause of last reset
+64: 
+79:   begin
+80:     if (rstn_sys_i = '0') then
+81:       ctrl.enable   <= '0'; -- disable WDT after reset
+82:       ctrl.lock     <= '0'; -- unlock after reset
+83:       ctrl.timeout  <= (others => '0');
+90:         if (bus_req_i.addr(2) = '0') then -- control register
+91:           if (ctrl.lock = '0') then -- update configuration only if not locked
+92:             ctrl.enable  <= bus_req_i.data(ctrl_enable_c);
+93:             ctrl.lock    <= bus_req_i.data(ctrl_lock_c);
+94:             ctrl.timeout <= bus_req_i.data(ctrl_timeout_msb_c downto ctrl_timeout_lsb_c);
+112:     bus_rdata <= (others => '0');
+113:     if (bus_rden = '1') then -- output gating
+114:       bus_rdata(ctrl_enable_c)                                <= ctrl.enable;
+115:       bus_rdata(ctrl_lock_c)                                  <= ctrl.lock;
+116:       bus_rdata(ctrl_rcause_msb_c  downto ctrl_rcause_lsb_c)  <= reset_cause;
+132:       cnt <= (others => '0');
+133:     elsif rising_edge(clk_i) then
+134:       cen <= ctrl.enable; -- delay start by 1 cycle to make sure cnt is initialized by ctrl.timeout
+135:       if (cen = '0') or (ctrl.enable = '0') or (ctrl.rst_time = '1') then -- watchdog disabled or reset
+136:         cnt <= ctrl.timeout;
+137:       elsif (prsc_tick = '1') then
+150:     if (rstn_sys_i = '0') then
+151:       hw_rst_timeout <= '0';
+152:       hw_rst_access  <= '0';
+153:       rstn_o         <= '1';
+154:     elsif rising_edge(clk_i) then -- reset triggers are sticky until system reset
+155:       hw_rst_timeout <= hw_rst_timeout or (ctrl.enable and cen and prsc_tick and (not or_reduce_f(cnt))); -- timeout
+156:       hw_rst_access  <= hw_rst_access  or (ctrl.enable and ctrl.lock and ctrl.rst_trig); -- locked and incorrect password
+157:       rstn_o         <= not (hw_rst_timeout or hw_rst_access); -- system-wide reset
+158:     end if;
+159:   end process;
+168:       if (hw_rst_timeout = '1') then
+169:         reset_cause <= "10"; -- reset from watchdog timer
+170:       elsif (hw_rst_access = '1') then
+171:         reset_cause <= "11"; -- reset from invalid watchdog access (locked or incorrect password)
+172:       elsif (rstn_dbg_i = '0') then
+

@@ -1,0 +1,100 @@
+{
+  "poc_id": "P011",
+  "tool": "run_cpu_poc",
+  "target": "neorv32",
+  "poc_type": "cpu",
+  "witness_level": "full-core",
+  "fault_component": "unknown",
+  "software_precondition": "unknown",
+  "verdict": "triggered",
+  "triggered": true,
+  "control_ok": true,
+  "control_kind": "trigger_vs_control_program",
+  "expected": {
+    "comparison": "trigger_vs_control_regfile_and_trap"
+  },
+  "observed": {
+    "diff_regs": [
+      10,
+      11,
+      12,
+      14
+    ],
+    "trigger": {
+      "10": 0,
+      "11": 2,
+      "12": 2,
+      "13": 11,
+      "14": 2
+    },
+    "control": {
+      "10": 12,
+      "11": 3,
+      "12": null,
+      "13": 11,
+      "14": null
+    },
+    "trigger_trapped": false,
+    "control_trapped": false,
+    "trap_pc": [
+      0,
+      0
+    ],
+    "trap_diff": false
+  },
+  "observe": {},
+  "setup": "",
+  "program_sha": "02dcedd9c6ae1514",
+  "control_sha": "d8c0b2c93aa24939",
+  "trigger_hex": [
+    "fffb02b7",
+    "00028293",
+    "00428493",
+    "0002a503",
+    "02051663",
+    "00b00693",
+    "00200313",
+    "0062a023",
+    "0002a583",
+    "00100313",
+    "0062a023",
+    "0002a603",
+    "0004a023",
+    "0002a703",
+    "0040006f",
+    "0000006f"
+  ],
+  "control_hex": [
+    "fffb02b7",
+    "00028293",
+    "00428493",
+    "0002a503",
+    "02051663",
+    "00b00693",
+    "00300313",
+    "0062a023",
+    "0002a583",
+    "00100313",
+    "0062a023",
+    "0002a603",
+    "0004a023",
+    "0002a703",
+    "0040006f",
+    "0000006f"
+  ],
+  "replayable": true,
+  "trigger_src": "def gen():\n    p = Program()\n    # x5 = 0xfffb0000 (WDT CTRL), x9 = 0xfffb0004 (WDT RESET)\n    p.emit(0xfffb02b7, 0x00028293, 0x00428493)\n    p.emit(0x0002a503)          # lw x10, 0(x5)   CTRL readback (rcause field)\n    p.bne(10, 0, 'done')        # after a WDT reset rcause=0b11 -> CTRL=0xC\n    p.emit(0x00b00693)          # addi x13, x0, 0x0b   marker: first boot\n    p.emit(0x00200313)          # addi x6, x0, 2  TRIGGER: LOCK=1, EN=0\n    p.emit(0x0062a023)          # sw x6, 0(x5)    CTRL = 0x00000002\n    p.emit(0x0002a583)          # lw x11, 0(x5)   readback #1\n    p.emit(0x00100313)          # addi x6, x0, 1\n    p.emit(0x0062a023)          # sw x6, 0(x5)    ILLEGAL write to locked CTRL\n    p.emit(0x0002a603)          # lw x12, 0(x5)   readback #2\n    p.emit(0x0004a023)          # sw x0, 0(x9)    bad password to RESET\n    p.emit(0x0002a703)          # lw x14, 0(x5)   readback #3\n    p.j('done')\n    p.label('done')\n    p.spin()\n    return p.build()\n",
+  "control_src": "def gen():\n    p = Program()\n    p.emit(0xfffb02b7, 0x00028293, 0x00428493)\n    p.emit(0x0002a503)          # lw x10, 0(x5)   CTRL readback (rcause field)\n    p.bne(10, 0, 'done')\n    p.emit(0x00b00693)          # addi x13, x0, 0x0b   marker: first boot\n    p.emit(0x00300313)          # addi x6, x0, 3  CONTROL: LOCK=1, EN=1\n    p.emit(0x0062a023)          # sw x6, 0(x5)    CTRL = 0x00000003\n    p.emit(0x0002a583)          # lw x11, 0(x5)   readback #1\n    p.emit(0x00100313)          # addi x6, x0, 1\n    p.emit(0x0062a023)          # sw x6, 0(x5)    ILLEGAL write to locked CTRL\n    p.emit(0x0002a603)          # lw x12, 0(x5)   readback #2\n    p.emit(0x0004a023)          # sw x0, 0(x9)    bad password to RESET\n    p.emit(0x0002a703)          # lw x14, 0(x5)   readback #3\n    p.j('done')\n    p.label('done')\n    p.spin()\n    return p.build()\n",
+  "args": {
+    "observe_addrs": []
+  },
+  "dut_patches": [],
+  "program_diff": {
+    "trigger_len": 16,
+    "control_len": 16,
+    "diff_words": 1,
+    "first_diff": 6,
+    "identical": false
+  },
+  "raw_tail": "CPU_POC triggered=True control_ok=True trigger_trapped=False control_trapped=False trap_pc=0x0/0x0 diff_regs=[10, 11, 12, 14] trigger_regs={10: 0, 11: 2, 12: 2, 13: 11, 14: 2} control_regs={10: 12, 11: 3, 12: None, 13: 11, 14: None}"
+}

@@ -1,0 +1,64 @@
+{
+  "finding": "NEORV32-WDT-RESET-GATE",
+  "title": "NEORV32 watchdog locked-state illegal access reset suppressed when WDT is disabled",
+  "target": "NEORV32",
+  "severity": "medium",
+  "cwe": "CWE-693",
+  "simulation_note": "NEORV32 source is stock; no DUT patch was used.",
+  "run_manifest": {
+    "started": "2026-12-15 23:32:38",
+    "target": "neorv32",
+    "name": "NEORV32",
+    "language": "vhdl",
+    "isa": "rv32imac_zicsr_zicntr_zihpm_zba_zbb_zbc_zbs",
+    "out_dir": "experiments/aerospace_controlled_20261215_r2/neorv32",
+    "pid": 470661,
+    "model": {
+      "name": "deepseek-flash",
+      "base_url": "https://api.deepseek.com/anthropic",
+      "max_tokens": 65536,
+      "temperature": null
+    },
+    "env": {
+      "NECRASS_FOCUS_MODULES": "neorv32_trng.vhd,neorv32_wdt.vhd",
+      "NECRASS_FOCUS_ONLY": "1",
+      "NECRASS_KNOWLEDGE": "0",
+      "OPENAI_MODEL": "deepseek-flash",
+      "OPENAI_BASE_URL": "https://api.deepseek.com/anthropic"
+    },
+    "resume_stage": "",
+    "concurrency": 6,
+    "knowledge_enabled": false,
+    "knowledge_store": {
+      "path": "knowledge/knowledge.jsonl",
+      "enabled": false,
+      "exists": true,
+      "entries": 36,
+      "sha256": "ce2fab8ba1419c726bc60a174aba61aeb78c68bed7819fa0ea5f423612c3078a"
+    },
+    "source_roots": [
+      "target/neorv32-src/neorv32-main/rtl/core"
+    ],
+    "source_files": 54,
+    "source_digest_sha256": "435f03044451acec7c8cf62b07a54e140a739b11c89ecc5947f9639062129460",
+    "key_file_sha256": {
+      "target/neorv32-src/neorv32-main/rtl/core/neorv32_package.vhd": "1f45401d08dedffc83d31e208a89e3c3789fe401a4a4f43003f9aab9d6b1bae6",
+      "target/neorv32-src/neorv32-main/rtl/core/neorv32_top.vhd": "4e9636c3f593c4bf570745456151967bd6cda92f5981720054f43149f490829b"
+    },
+    "tool_versions": {
+      "ghdl": "GHDL 6.0.0 (Debian 6.0.0+dfsg3-1) [Dunoon edition]",
+      "verilator": "Verilator 5.048 2026-04-26 rev vUNKNOWN-built20260429",
+      "yosys": "Yosys 0.65 (git sha1 b85cad634782fafac275e5f540c056bfacb2b5d2)",
+      "riscv64-linux-gnu-as": "GNU assembler (GNU Binutils for Debian) 2.46.50.20260617",
+      "spike": "spike: unrecognized option --version"
+    },
+    "caps": {
+      "target": "neorv32",
+      "isa": "rv32imac_zicsr_zicntr_zihpm_zba_zbb_zbc_zbs",
+      "cpu_poc": true,
+      "waveform": true,
+      "max_instr": 1024
+    },
+    "dut_patch_notes": []
+  }
+}

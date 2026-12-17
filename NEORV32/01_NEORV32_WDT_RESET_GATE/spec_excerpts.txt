@@ -1,0 +1,23 @@
+# target/neorv32-src/neorv32-main/docs/datasheet/soc_wdt.adoc
+# sha256=997b7f128f045838b1ec6e6212a740bf96bc9da31cf547938f4f089ab152e763
+--- lines 50-57 ---
+50: **Configuration Lock**
+51: 
+52: The watchdog control register can be _locked_ to protect the current configuration from being modified. The lock is
+53: activated by setting the `WDT_CTRL_LOCK` bit. The lock bit can only be cleared by a _hardware_ reset
+54: 
+55: In the locked state any write access to the control register will trigger an immediate hardware reset (read accesses
+56: are still possible and have no side effects). Additionally, writing an incorrect password to the `RESET` register will
+57: also trigger an immediate hardware reset.
+--- lines 64-67 ---
+64: * `WDT_RCAUSE_EXT` (0b00): Reset caused by external reset signal pin
+65: * `WDT_RCAUSE_OCD` (0b01): Reset caused by on-chip debugger
+66: * `WDT_RCAUSE_TMO` (0b10): Reset caused by watchdog timeout
+67: * `WDT_RCAUSE_ACC` (0b11): Reset caused by illegal watchdog access
+--- lines 86-90 ---
+86:                                 <|`1`    `WDT_CTRL_LOCK`                          ^| r/w ^| `0` ^| no  <| Lock configuration when set, clears only on system reset
+87:                                 <|`3:2`  `WDT_CTRL_RCAUSE0 : WDT_CTRL_RCAUSE1`    ^| r/- ^| `0` ^| -   <| Cause of last system reset
+88:                                 <|`7:4`  -                                        ^| r/- ^| -   ^| -   <| _reserved_, reads as zero
+89:                                 <|`31:8` `WDT_CTRL_TIMEOUT0 : WDT_CTRL_TIMEOUT23` ^| r/w ^| 0   ^| no  <| Timeout value (24-bit)
+90: | `0xfffb0004` | `RESET`         |`31:0`                                           | -/w  | -    | yes  | Write _PASSWORD_ to reset WDT timeout counter
+

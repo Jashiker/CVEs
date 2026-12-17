@@ -1,0 +1,36 @@
+# spec_extra/riscv_priv_cfi_25d24b1f.adoc
+# sha256=cb7ada984a6ba501b818c721b44d2dba185d0ab819bc5a4e34aef3e525dcd6bd
+--- lines 85-100 ---
+85: csr::[spelp] bit in `mstatus` can be accessed through the csr:sstatus[] CSR.# [#norm:vsstatus_spelp_exists]#To store
+86: the previous `ELP` state on traps to VS-mode, a csr::[spelp] bit is defined in the
+87: csr:vsstatus[] (VS-modes version of csr:sstatus[]).# [#norm:dcsr_pelp_op]#To store the previous `ELP` state on
+88: transition to Debug Mode, a csr::[pelp] bit is defined in the csr:dcsr[] register.#
+89: 
+90: [[norm:Zicfilp_pelp_trap]]
+91: When a trap is taken into privilege mode `x`, the csr::[xpelp] is set to `ELP`
+92: and `ELP` is set to `NO_LP_EXPECTED`.
+93: 
+94: [[norm:Zicfilp_pelp_trap_return]]
+95: An insn:mret[] or insn:sret[] instruction is used to return from a trap in M-mode or
+96: S-mode, respectively.  When executing an insn:xret[] instruction, if the new
+97: privilege mode is `y`, then `ELP` is set to the value of csr::[xpelp] if
+98: `__y__LPE` (see <<FCFIACT>>) is 1; otherwise, it is set to `NO_LP_EXPECTED`;
+99: csr::[xpelp] is set to `NO_LP_EXPECTED`.
+100: 
+
+# spec_extra/riscv_priv_machine_25d24b1f.adoc
+# sha256=f254e9ef826a4dd4ebf96d4dc80bdc3d320d02eb0808037dde598924ef599958
+--- lines 2492-2503 ---
+2492: 
+2493: [#norm:mseccfg_mlpe_presence]#The Zicfilp extension adds the `MLPE` field in `mseccfg`.#
+2494: [#norm:mseccfg_mlpe_set_op]#When `MLPE` field is 1, Zicfilp extension is enabled in M-mode.#
+2495: [#norm:mseccfg_mlpe_clr_op_lead_in]#When the `MLPE` field is 0, the Zicfilp extension is not enabled
+2496: in M-mode and the following rules apply to M-mode.#
+2497: 
+2498: [[norm:mseccfg_mlpe_clr_op_list]]
+2499: * The hart does not update the `ELP` state; it remains as `NO_LP_EXPECTED`.
+2500: * The `LPAD` instruction operates as a no-op.
+2501: 
+2502: [#norm:mseccfgh_sz_acc_op]#When XLEN=32 only, `mseccfgh` is a 32-bit read/write register that
+2503: aliases bits 63:32 of `mseccfg`.#
+

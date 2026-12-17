@@ -1,0 +1,112 @@
+# affected source excerpt: target/grlib-src/grlib-gpl-2026.3-b4301/lib/gaisler/noelv/core/iunv.vhd
+# sha256=4dc4b4b39219bd2e7676121e98d73d2e21a8d15d8e40cce58196269d90bbd736
+157:     imsic             : integer range 0  to 1;        -- IMSIC implemented
+158:     -- Extensions
+159:     ext_capability    : integer range 0  to 1;        -- NOEL-V capability CSRs available
+160:     ext_diagnostics   : integer range 0  to 1;        -- NOEL-V diagnostic instructions
+161:     ext_hwassert      : integer range 0  to 1;        -- NOEL-V Harware Asserts Enabled
+640:     misa_w_masked(ISA_EXTENSION'range) := misa_w(ISA_EXTENSION'range) and ISA_EXTENSION;
+641: 
+642:     -- It cannot be allowed to set higher XLEN than what is available!
+643:     -- (Actually allowing XLEN changes is a different matter.)
+644:     case XLEN is
+1133:     cbo         : std_logic_vector(3 downto 0);
+1134:     vms         : word3;       -- 1xx - V, x00 - U, x01 - S, x11 - M (also x1x - rs2=x0, xx1 - rs1=x0)
+1135:     sum         : std_ulogic;
+1136:     mxr         : std_ulogic;
+1137:     vmxr        : std_ulogic;
+1138:     hx          : std_ulogic;
+1139:     ss          : std_ulogic;
+1152:     cbo    => (others => '0'),
+1153:     vms    => (others => '0'),
+1154:     sum    => '0',
+1155:     mxr    => '0',
+1156:     vmxr   => '0',
+1157:     hx     => '0',
+1158:     ss     => '0'
+1329:     alu         : alu_pair_type;                -- Late ALUs record
+1330:     spec_ld     : std_ulogic;                   -- Speculative load operation flag
+1331:     lpad        : std_ulogic;                   -- CFI landing pad (not necessarily LPAD instruction)
+1332:     lpad_fail   : std_ulogic;                   -- CFI landing pad failed to match
+1333:     rasi        : nv_ras_in_type;               -- Speculative RAS record
+1334:     trig        : trig_type;                    -- Trigger with debug actions
+1336:     wpnull      : std_ulogic;                   -- Prevents mcontrol6 watchpoint from matching
+1337:     is_wfi      : std_ulogic;                   -- Instruction is WFI and it is valid
+1338:     nmirq       : nmirq_type;                -- Non-Maskable Resumable Interrupts
+1339:   end record;
+1340:   constant memory_reg_rst : memory_reg_type := (
+1357:     alu          => (others => alu_none),
+1358:     spec_ld      => '0',
+1359:     lpad         => '0',
+1360:     lpad_fail    => '0',
+1361:     rasi         => nv_ras_in_none,
+1362:     trig         => trig_none,
+1402:     spec_ld        : std_ulogic;                   -- Speculative load operation flag
+1403:     popchkpreforw  : word2;                        -- CFI SSPOPCHK preforward information
+1404:     lpad           : std_ulogic;                   -- CFI landing pad (not necessarily LPAD instruction)
+1405:     lpad_fail      : std_ulogic;                   -- CFI landing pad failed to match
+1406:     rstate         : core_state;                   -- Core state
+1407:     rasi           : nv_ras_in_type;               -- Speculative RAS record
+1414:     int            : lanes_type;                   -- Interrupt on instruction
+1415:     irqcause       : cause_type;                   -- Interrupt cause
+1416:     nmirq          : nmirq_type;                   -- Pending Resumable Non-Maskable Interrupts
+1417:     aia_vti        : std_ulogic;                   -- Virtual interrupt generated through hvictl when vti=1
+1418:     nmirqpend      : std_ulogic;                   -- RNMI interrupt pending
+1461:     spec_ld        => '0',
+1462:     popchkpreforw  => (others => '0'),
+1463:     lpad           => '0',
+1464:     lpad_fail      => '0',
+1465:     rstate         => run,
+1466:     rasi           => nv_ras_in_none,
+2361:   end;
+2362: 
+2363:   -- Assumes it is already known that inst is a CSR instruction.
+2364:   function csr_read_only(r : registers; stage : stage_type) return boolean is
+2365:     variable c : pipeline_ctrl_type := ctrl(r, stage, csr_lane);
+2384:   end;
+2385: 
+2386:   -- Assumes it is already known that inst is a CSR instruction.
+2387:   function csr_write_only(r : registers; stage : stage_type) return boolean is
+2388:     variable c : pipeline_ctrl_type := ctrl(r, stage, csr_lane);
+2391:   end;
+2392: 
+2393:   -- Assumes it is already known that inst is a CSR instruction.
+2394:   function csr_immediate(r : registers; stage : stage_type) return boolean is
+2395:     variable c      : pipeline_ctrl_type := ctrl(r, stage, csr_lane);
+2396:     variable funct3 : funct3_type        := funct3(c.inst);
+2397:   begin
+2398:     -- Since CSR instruction is assumed, the following is equivalent to
+2399:     -- funct3 = I_CSRRWI or funct3 = I_CSRRSI or funct3 = I_CSRRCI
+2400:     return get_hi(funct3) = '1';
+2740:     variable code       : std_logic_vector(2 downto 0) := "000";
+2741: 
+2742:     -- Helper functions
+2743:     function lane_has_jalr(r_wb : writeback_reg_type; l : lanes_range) return boolean is
+2744:     begin
+3358:         end if;
+3359:       when CSR_MISA           => csr := csr_file.misa;
+3360:         -- Should NOEL-V extension availability not be visible?
+3361:         -- (Useful for simulation comparisons.)
+3362:         if show_misa_x = 0 then
+3373:       -- Machine Trap Handling
+3374:       when CSR_MSCRATCH       => csr := csr_file.mscratch;
+3375:       when CSR_MEPC           =>
+3376:         csr := csr_file.mepc;
+3377:         if ext_c = 1 and ISA_CONTROL(c_ctrl) = '1' and csr_file.misa(c_ctrl) = '0' then
+3378:           csr(1) := '0';
+3379:         end if;
+3380:       when CSR_MCAUSE         => csr := cause2wordx(csr_file.mcause);
+3381:       when CSR_MTVAL          => csr := csr_file.mtval;
+3382:       when CSR_MIP            => csr := csr_file.mip;
+3383:       when CSR_MIPH           =>
+3449:         end if;
+3450:       when CSR_MTINST         => csr := csr_file.mtinst;
+3451:       when CSR_MTVAL2         => csr := csr_file.mtval2;
+3452:       when CSR_MENVCFG        => csr := to_envcfg(csr_file.menvcfg);
+3453:       when CSR_MENVCFGH       =>
+3535:           csr(19)             := csr_file.dcsr.cetrig;
+3536:         end if;
+3537:         csr(18)               := csr_file.dcsr.pelp;
+3538:         if h_en then
+3539:           csr(17)             := csr_file.dcsr.ebreakvs;
+

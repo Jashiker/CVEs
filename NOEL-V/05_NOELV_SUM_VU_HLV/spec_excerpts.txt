@@ -1,0 +1,29 @@
+# spec_extra/riscv_privileged_hypervisor_25d24b1f.adoc
+# sha256=14dbe992231801a070a76f54dd7dbe47035366a2c180cd3e916d6389048fa8d6
+--- lines 1468-1478 ---
+1468: [#norm:hlsv_mode]#The hypervisor virtual-machine load and store instructions are valid
+1469: only in M-mode or HS-mode, or in U-mode when `hstatus`.HU=1.#
+1470: [#norm:hlsv_priv]#Each
+1471: instruction performs an explicit memory access with an effective privilege mode
+1472: of VS or VU. The effective privilege mode of the explicit memory access is VU
+1473: when `hstatus`.SPVP=0, and VS when `hstatus`.SPVP=1.#
+1474: [#norm:hlsv_trans]#As usual for VS-mode and
+1475: VU-mode, two-stage address translation is applied, and
+1476: the HS-level `sstatus`.SUM is ignored.#
+1477: [#norm:hlsv_sstatus_mxr]#HS-level `sstatus`.MXR makes
+1478: execute-only pages readable by explicit loads for both stages of address translation
+
+# spec_extra/riscv_priv_supervisor_25d24b1f.adoc
+# sha256=b8b101f70bc3c470f959618232375c32c1223ceb10cebeb974af10c708cef706
+--- lines 184-193 ---
+184: 
+185: [[norm:sstatus_sum]]
+186: The SUM (permit Supervisor User Memory access) bit modifies the
+187: privilege with which S-mode loads and stores access virtual memory. When
+188: SUM=0, S-mode memory accesses to pages that are accessible by U-mode
+189: (U=1 in <<sv32pte>>) will fault. When SUM=1, these
+190: accesses are permitted. SUM has no effect when page-based virtual memory
+191: is not in effect, nor when executing in U-mode. Note that S-mode can
+192: never execute instructions from user pages, regardless of the state of
+193: SUM.
+

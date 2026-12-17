@@ -1,0 +1,299 @@
+# affected source excerpt: target/neorv32-src/neorv32-main/rtl/core/neorv32_prim.vhd
+# sha256=24b043ca780309f76ab06b0c83001c59f817cf98b4d17f68128af394ffcb8ad1
+1: -- ================================================================================ --
+2: -- NEORV32 Primitives - Generic Single-Clock FIFO (FIFO)                            --
+3: -- -------------------------------------------------------------------------------- --
+4: -- The FIFO operates in "first-word-fall-through" (FWFT) mode: the first written    --
+5: -- word appears directly at the output (after the optional synchronous-read delay)  --
+6: -- without any explicit read access.                                                --
+17: use ieee.numeric_std.all;
+18: 
+19: entity neorv32_prim_fifo is
+20:   generic (
+21:     AWIDTH  : natural; -- address width (= log2(number of FIFO entries))
+22:     DWIDTH  : natural; -- size of data elements in FIFO
+23:     OUTGATE : boolean; -- true = output zero if no data available
+24:     ASYNCRD : boolean  -- true = asynchronous read, false = synchronous read
+25:   );
+37:     re_i    : in  std_ulogic;                           -- read enable
+38:     rdata_o : out std_ulogic_vector(DWIDTH-1 downto 0); -- read data
+39:     avail_o : out std_ulogic                            -- data available when set
+40:   );
+41: end entity;
+42: 
+43: architecture neorv32_prim_fifo_rtl of neorv32_prim_fifo is
+44: 
+45:   -- memory core; the actual RAM signal is declared per generate-branch as a shared
+49:   -- local signals --
+50:   signal rdata : std_ulogic_vector(DWIDTH-1 downto 0);
+51:   signal we, re, match, full, empty, avail : std_ulogic;
+52:   signal w_pnt, w_nxt, r_pnt, r_nxt : std_ulogic_vector(AWIDTH downto 0);
+53: 
+68: 
+69:   -- access control --
+70:   re <= re_i and (not empty); -- read only if data available
+71:   we <= we_i and (not full);  -- write only if free space available
+72: 
+73:   -- pointer update --
+80:   -- Status ---------------------------------------------------------------------------------
+81:   -- -------------------------------------------------------------------------------------------
+82:   -- more than 1 FIFO entry --
+83:   status_large:
+84:   if (AWIDTH > 0) generate
+85:     match <= '1' when (r_pnt(AWIDTH-1 downto 0) = w_pnt(AWIDTH-1 downto 0)) else '0';
+86:     full  <= '1' when (r_pnt(AWIDTH) /= w_pnt(AWIDTH)) and (match = '1') else '0';
+87:     empty <= '1' when (r_pnt(AWIDTH)  = w_pnt(AWIDTH)) and (match = '1') else '0';
+88: 
+89:     -- synchronous read: "avail" is synchronized to the read port --
+90:     status_large_sync_read:
+91:     if not ASYNCRD generate
+92:       avail_reg: process(clk_i)
+93:       begin
+94:         if rising_edge(clk_i) then
+95:           avail <= (not empty) and (not clear_i);
+96:         end if;
+97:       end process;
+101:     status_large_async_read:
+102:     if ASYNCRD generate
+103:       avail <= not empty;
+104:     end generate;
+105: 
+106:   end generate;
+107: 
+108:   -- just 1 FIFO entry --
+109:   status_small:
+110:   if (AWIDTH = 0) generate
+111:     match <= '1' when (r_pnt(0) = w_pnt(0)) else '0';
+112:     full  <= not match;
+113:     empty <= not full;
+114:     avail <= not empty;
+115:   end generate;
+116: 
+117:   -- status output --
+118:   free_o  <= not full;
+119:   avail_o <= avail;
+120: 
+121:   -- Memory ---------------------------------------------------------------------------------
+122:   -- -------------------------------------------------------------------------------------------
+123:   -- more than 1 FIFO entry --
+124:   memory_large:
+125:   if (AWIDTH > 0) generate
+128:     memory_large_sync_read:
+129:     if not ASYNCRD generate
+130:       signal fifo : ram_t;
+131:     begin
+132:       memory_core: process(clk_i) -- simple dual-port RAM
+134:         if rising_edge(clk_i) then
+135:           if (we = '1') then
+136:             fifo(to_integer(unsigned(w_pnt(AWIDTH-1 downto 0)))) <= wdata_i;
+137:           end if;
+138:           rdata <= fifo(to_integer(unsigned(r_pnt(AWIDTH-1 downto 0))));
+139:         end if;
+140:       end process;
+144:     memory_large_async_read:
+145:     if ASYNCRD generate
+146:       signal fifo : ram_t;
+147:     begin
+148:       memory_core: process(clk_i) -- simple dual-port RAM
+150:         if rising_edge(clk_i) then
+151:           if (we = '1') then
+152:             fifo(to_integer(unsigned(w_pnt(AWIDTH-1 downto 0)))) <= wdata_i;
+153:           end if;
+154:         end if;
+155:       end process;
+156:       rdata <= fifo(to_integer(unsigned(r_pnt(AWIDTH-1 downto 0))));
+157:     end generate;
+158: 
+159:   end generate;
+160: 
+161:   -- just 1 FIFO entry --
+162:   memory_small:
+163:   if (AWIDTH = 0) generate
+164:     signal fifo : ram_t;
+165:   begin
+166:     memory_core: process(clk_i) -- single register
+
+# affected source excerpt: target/neorv32-src/neorv32-main/rtl/core/neorv32_dma.vhd
+# sha256=fd2ad7873f33c5215e1bbbf634b9f564a480e5cf2b0ba2d7fbd12f1cd26d7b55
+18: entity neorv32_dma is
+19:   generic (
+20:     DSC_FIFO : natural range 4 to 512 := 4 -- descriptor FIFO depth (1 descriptor = 3 entries)
+21:   );
+22:   port (
+33: architecture neorv32_dma_rtl of neorv32_dma is
+34: 
+35:   -- FIFO size helper --
+36:   constant log2_fifo_size_c : natural := index_size_f(DSC_FIFO); -- extend to next power of two
+37: 
+38:   -- transfer configuration (part of the descriptor) --
+48:   constant ctrl_en_c     : natural :=  0; -- r/w: DMA enable
+49:   constant ctrl_start_c  : natural :=  1; -- -/w: start DMA transfer(s)
+50:   constant ctrl_fifo0_c  : natural := 16; -- r/-: log2(FIFO descriptor depth), LSB
+51:   constant ctrl_fifo3_c  : natural := 19; -- r/-: log2(FIFO descriptor depth), MSB
+52:   constant ctrl_ack_c    : natural := 26; -- -/w: set 1 to clean ERROR and DONE flags
+53:   constant ctrl_dempty_c : natural := 27; -- r/-: descriptor buffer is empty
+54:   constant ctrl_dfull_c  : natural := 28; -- r/-: descriptor buffer is full
+55:   constant ctrl_error_c  : natural := 29; -- r/-: bus access error during transfer
+80:   signal ctrl : ctrl_t;
+81: 
+82:   -- descriptor FIFO interface --
+83:   type fifo_t is record
+84:     clr   : std_ulogic;
+85:     we    : std_ulogic;
+86:     re    : std_ulogic;
+87:     rdata : std_ulogic_vector(31 downto 0);
+88:     avail : std_ulogic;
+89:     free  : std_ulogic;
+90:   end record;
+91:   signal fifo : fifo_t;
+92: 
+93:   -- bus access engine --
+130:   begin
+131:     if (rstn_i = '0') then
+132:       ctrl.enable <= '0';
+133:       ctrl.start  <= '0';
+134:       ctrl.err    <= '0';
+137:       -- defaults --
+138:       ctrl.start <= '0';
+139:       ctrl.err   <= ctrl.enable and (ctrl.err  or engine.err);
+140:       ctrl.done  <= ctrl.enable and (ctrl.done or engine.done);
+141:       -- write access --
+142:       if (bus_req_i.stb = '1') and (bus_req_i.rw = '1') and (bus_req_i.addr(2) = '0') then
+143:         ctrl.enable <= bus_req_i.data(ctrl_en_c);
+144:         ctrl.start  <= bus_req_i.data(ctrl_start_c);
+145:         if (bus_req_i.data(ctrl_start_c) = '1') or (bus_req_i.data(ctrl_ack_c) = '1') then -- write 1 to clear
+152: 
+153:   -- read access (asynchronous) --
+154:   ctrl_read: process(bus_rden, bus_req_i.addr, ctrl, fifo, engine)
+155:   begin
+156:     bus_rdata <= (others => '0');
+157:     if (bus_rden = '1') and (bus_req_i.addr(2) = '0') then -- output gating
+158:       bus_rdata(ctrl_en_c)                        <= ctrl.enable;
+159:       bus_rdata(ctrl_fifo3_c downto ctrl_fifo0_c) <= std_ulogic_vector(to_unsigned(log2_fifo_size_c, 4));
+160:       bus_rdata(ctrl_dempty_c)                    <= not fifo.avail;
+161:       bus_rdata(ctrl_dfull_c)                     <= not fifo.free;
+162:       bus_rdata(ctrl_error_c)                     <= ctrl.err;
+163:       bus_rdata(ctrl_done_c)                      <= ctrl.done;
+175: 
+176: 
+177:   -- Descriptor Buffer (FIFO) ---------------------------------------------------------------
+178:   -- -------------------------------------------------------------------------------------------
+179:   descriptor_buffer: entity neorv32.neorv32_prim_fifo
+180:   generic map (
+181:     AWIDTH  => log2_fifo_size_c,
+182:     DWIDTH  => 32,
+183:     OUTGATE => false,
+188:     clk_i   => clk_i,
+189:     rstn_i  => '1', -- not required as we have a sync reset
+190:     clear_i => fifo.clr,
+191:     level_o => open,
+192:     -- write port --
+193:     wdata_i => bus_req_i.data,
+194:     we_i    => fifo.we,
+195:     free_o  => fifo.free,
+196:     -- read port --
+197:     re_i    => fifo.re,
+198:     rdata_o => fifo.rdata,
+199:     avail_o => fifo.avail
+200:   );
+201: 
+202:   -- FIFO control --
+203:   fifo.clr <= '1' when (ctrl.enable = '0') else '0';
+204:   fifo.we  <= '1' when (bus_req_i.stb = '1') and (bus_req_i.rw = '1') and (bus_req_i.addr(2) = '1') else '0';
+205:   fifo.re  <= '1' when (engine.state = S_GET_0) or (engine.state = S_GET_1) or (engine.state = S_GET_2) else '0';
+
+# affected source excerpt: target/neorv32-src/neorv32-main/rtl/core/neorv32_trng.vhd
+# sha256=9fb07c721c90b6e7033625112f7896346e473a9d9570c111bfab8ebba1878a65
+20: entity neorv32_trng is
+21:   generic (
+22:     TRNG_FIFO : natural range 1 to 32768; -- FIFO depth, has to be a power of two, min 1
+23:     NUM_RO    : natural range 1 to 255;   -- total number of ring-oscillators
+24:     NUM_INV   : natural range 3 to 4095;  -- number of inverters in first ring-oscillator; has to be odd
+30:     bus_req_i : in  bus_req_t;  -- bus request
+31:     bus_rsp_o : out bus_rsp_t;  -- bus response
+32:     irq_o     : out std_ulogic  -- FIFO full interrupt
+33:   );
+34: end entity;
+40:   constant num_raw_bits_c   : natural := 2**index_size_f(NUM_RBIT); -- make sure #BITS is a power of 2
+41:   constant log2_rbit_c      : natural := index_size_f(num_raw_bits_c); -- log2(#BITS)
+42:   constant log2_fifo_size_c : natural := index_size_f(TRNG_FIFO); -- FIFO address width
+43: 
+44:   -- control register bits --
+45:   constant ctrl_en_c       : natural :=  0; -- r/w: TRNG enable
+46:   constant ctrl_fifo_clr_c : natural :=  1; -- -/w: Clear data FIFO (auto clears)
+47:   constant ctrl_sim_mode_c : natural :=  2; -- r/-: TRNG implemented in non-TRNG/pseudo-RNG simulation mode
+48:   constant ctrl_avail_c    : natural :=  3; -- r/-: Random data available
+49:   constant ctrl_fifo0_c    : natural :=  4; -- r/-: log2(FIFO size) bit 0, LSB
+50:   constant ctrl_fifo3_c    : natural :=  7; -- r/-: log2(FIFO size) bit 3, MSB
+51:   constant ctrl_nbit0_c    : natural :=  8; -- r/-: log2(number raw bits) processed for one random byte, bit 0, LSB
+52:   constant ctrl_nbit3_c    : natural := 11; -- r/-: log2(number raw bits) processed for one random byte, bit 3, MSB
+78: 
+79:   -- control register --
+80:   signal enable, fifo_clr : std_ulogic;
+81: 
+82:   -- FIFO interface --
+83:   type fifo_t is record
+84:     we,    re    : std_ulogic;
+85:     wdata, rdata : std_ulogic_vector(7 downto 0);
+86:     avail, free  : std_ulogic;
+87:     clear        : std_ulogic;
+88:   end record;
+89:   signal fifo : fifo_t;
+90: 
+91: begin
+106:     if (rstn_i = '0') then
+107:       enable   <= '0';
+108:       fifo_clr <= '0';
+109:     elsif rising_edge(clk_i) then
+110:       fifo_clr <= '0'; -- default
+111:       if (bus_req_i.stb = '1') and (bus_req_i.rw = '1') and (bus_req_i.addr(2) = '0') then -- control register
+112:         enable   <= bus_req_i.data(ctrl_en_c);
+113:         fifo_clr <= bus_req_i.data(ctrl_fifo_clr_c);
+114:       end if;
+115:     end if;
+117: 
+118:   -- read access (asynchronous) --
+119:   bus_read: process(bus_rden, bus_req_i.addr, enable, fifo)
+120:   begin
+121:     bus_rdata <= (others => '0');
+123:       if (bus_req_i.addr(2) = '0') then -- control register
+124:         bus_rdata(ctrl_en_c)                         <= enable;
+125:         bus_rdata(ctrl_fifo_clr_c)                   <= '0';
+126:         bus_rdata(ctrl_sim_mode_c)                   <= bool_to_ulogic_f(is_simulation_c);
+127:         bus_rdata(ctrl_avail_c)                      <= fifo.avail;
+128:         bus_rdata(ctrl_fifo3_c  downto ctrl_fifo0_c) <= std_ulogic_vector(to_unsigned(log2_fifo_size_c, 4));
+129:         bus_rdata(ctrl_nbit3_c  downto ctrl_nbit0_c) <= std_ulogic_vector(to_unsigned(log2_rbit_c, 4));
+130:         bus_rdata(ctrl_nro7_c   downto ctrl_nro0_c)  <= std_ulogic_vector(to_unsigned(NUM_RO, 8));
+131:         bus_rdata(ctrl_ninv11_c downto ctrl_ninv0_c) <= std_ulogic_vector(to_unsigned(num_inv_start_c, 12));
+132:       else -- data register
+133:         bus_rdata(7 downto 0) <= fifo.rdata;
+134:       end if;
+135:     end if;
+154:     rstn_i   => '1', -- not required as we have a sync reset
+155:     enable_i => enable,
+156:     valid_o  => fifo.we,
+157:     data_o   => fifo.wdata
+158:   );
+159: 
+160:   -- Random Number Buffer --------------------------------------------------------------------
+161:   -- -------------------------------------------------------------------------------------------
+162:   rnd_fifo_inst: entity neorv32.neorv32_prim_fifo
+163:   generic map (
+164:     AWIDTH  => log2_fifo_size_c,
+165:     DWIDTH  => 8,
+166:     OUTGATE => true, -- read zero if no data available
+167:     ASYNCRD => false
+168:   )
+171:     clk_i   => clk_i,
+172:     rstn_i  => rstn_i,
+173:     clear_i => fifo.clear,
+174:     level_o => open,
+175:     -- write port --
+176:     wdata_i => fifo.wdata,
+177:     we_i    => fifo.we,
+178:     free_o  => fifo.free,
+179:     -- read port --
+180:     re_i    => fifo.re,
+181:     rdata_o => fifo.rdata,
+182:     avail_o => fifo.avail
+
