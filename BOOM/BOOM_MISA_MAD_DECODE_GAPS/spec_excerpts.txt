@@ -1,0 +1,32 @@
+# source: /home/kali/Documents/hwagent/necrass/spec_extra/riscv_priv_machine_25d24b1f.adoc
+# sha256: f254e9ef826a4dd4ebf96d4dc80bdc3d320d02eb0808037dde598924ef599958
+--- lines 74-91 ---
+   74: When a standard extension is disabled by clearing its bit in csr:misa[], the
+   75: instructions and CSRs defined or modified by the extension revert to
+   76: their defined or reserved behaviors as if the extension is not
+   77: implemented.
+   78: 
+   79: [NOTE]
+   80: ====
+   81: For a given RISC-V execution environment, an instruction, extension, or
+   82: other feature of the RISC-V ISA is ordinarily judged to be _implemented_
+   83: or not by the observable execution behavior in that environment. For
+   84: example, the ext:f[] extension is said to be implemented for an execution
+   85: environment if and only if the instructions that the RISC-V Unprivileged
+   86: ISA defines for ext:f[] execute as specified.
+   87: 
+   88: With this definition of _implemented_, disabling an extension by
+   89: clearing its bit in csr:misa[] results in the extension being considered
+   90: _not implemented_ in M-mode. For example, setting csr:misa[f]=0 results in
+   91: the ext:f[] extension being not implemented for M-mode, because the
+--- lines 278-287 ---
+  278: The convention adopted within the following Implementation field can be
+  279: used to segregate branches of the same architecture design, including by
+  280: organization. The csr:misa[] register also helps distinguish different
+  281: variants of a design.
+  282: ====
+  283: 
+  284: ==== Machine Implementation ID (csr:mimpid[]) Register
+  285: 
+  286: [#norm:mimpid_op]#The csr:mimpid[] CSR provides a unique encoding of the version of the
+  287: processor implementation.#

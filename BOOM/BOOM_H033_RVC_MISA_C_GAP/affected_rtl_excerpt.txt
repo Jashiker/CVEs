@@ -1,0 +1,145 @@
+# source: /home/kali/Documents/hwagent/target/chipyard/generators/boom/src/main/scala/v3/exu/decode.scala
+# sha256: e41d0bf81c6d92068797aecd5c0dddb2e05194383b63e2e920aec3b5ad9cebc1
+--- lines 480-512 ---
+  480:   uop := io.enq.uop
+  481: 
+  482:   var decode_table = XDecode.table
+  483:   if (usingFPU) decode_table ++= FDecode.table
+  484:   if (usingFPU && usingFDivSqrt) decode_table ++= FDivSqrtDecode.table
+  485:   if (usingRoCC) decode_table ++= RoCCDecode.table
+  486:   decode_table ++= (if (xLen == 64) X64Decode.table else X32Decode.table)
+  487: 
+  488:   val inst = uop.inst
+  489: 
+  490:   val cs = Wire(new CtrlSigs()).decode(inst, decode_table)
+  491: 
+  492:   // Exception Handling
+  493:   io.csr_decode.inst := inst
+  494:   val csr_en = cs.csr_cmd.isOneOf(CSR.S, CSR.C, CSR.W)
+  495:   val csr_ren = cs.csr_cmd.isOneOf(CSR.S, CSR.C) && uop.lrs1 === 0.U
+  496:   val system_insn = cs.csr_cmd === CSR.I
+  497:   val sfence = cs.uopc === uopSFENCE
+  498: 
+  499:   val cs_legal = cs.legal
+  500: //   dontTouch(cs_legal)
+  501: 
+  502:   val id_illegal_insn = !cs_legal ||
+  503:     cs.fp_val && io.csr_decode.fp_illegal || // TODO check for illegal rm mode: (io.fpu.illegal_rm)
+  504:     cs.rocc && io.csr_decode.rocc_illegal ||
+  505:     cs.is_amo && !io.status.isa('a'-'a')  ||
+  506:     (cs.fp_val && !cs.fp_single) && !io.status.isa('d'-'a') ||
+  507:     csr_en && (io.csr_decode.read_illegal || !csr_ren && io.csr_decode.write_illegal) ||
+  508:     ((sfence || system_insn) && io.csr_decode.system_illegal)
+  509: 
+  510: //     cs.div && !csr.io.status.isa('m'-'a') || TODO check for illegal div instructions
+  511: 
+  512:   def checkExceptions(x: Seq[(Bool, UInt)]) =
+# source: /home/kali/Documents/hwagent/target/chipyard/generators/boom/src/main/scala/v3/ifu/frontend.scala
+# sha256: 94b9e22e56c85934c9b166a7e0fc833c59f9ab5765c71fc9e3f50f0dc8badc87
+--- lines 585-690 ---
+  585: 
+  586:   // Tracks trailing 16b of previous fetch packet
+  587:   val f3_prev_half    = Reg(UInt(16.W))
+  588:   // Tracks if last fetchpacket contained a half-inst
+  589:   val f3_prev_is_half = RegInit(false.B)
+  590: 
+  591:   require(fetchWidth >= 4) // Logic gets kind of annoying with fetchWidth = 2
+  592:   def isRVC(inst: UInt) = (inst(1,0) =/= 3.U)
+  593:   var redirect_found = false.B
+  594:   var bank_prev_is_half = f3_prev_is_half
+  595:   var bank_prev_half    = f3_prev_half
+  596:   var last_inst = 0.U(16.W)
+  597:   for (b <- 0 until nBanks) {
+  598:     val bank_data  = f3_data((b+1)*bankWidth*16-1, b*bankWidth*16)
+  599:     val bank_mask  = Wire(Vec(bankWidth, Bool()))
+  600:     val bank_insts = Wire(Vec(bankWidth, UInt(32.W)))
+  601: 
+  602:     for (w <- 0 until bankWidth) {
+  603:       val i = (b * bankWidth) + w
+  604: 
+  605:       val valid = Wire(Bool())
+  606:       val bpu = Module(new BreakpointUnit(nBreakpoints))
+  607:       bpu.io.status   := io.cpu.status
+  608:       bpu.io.bp       := io.cpu.bp
+  609:       bpu.io.ea       := DontCare
+  610:       bpu.io.mcontext := io.cpu.mcontext
+  611:       bpu.io.scontext := io.cpu.scontext
+  612: 
+  613:       val brsigs = Wire(new BranchDecodeSignals)
+  614:       if (w == 0) {
+  615:         val inst0 = Cat(bank_data(15,0), f3_prev_half)
+  616:         val inst1 = bank_data(31,0)
+  617:         val exp_inst0 = ExpandRVC(inst0)
+  618:         val exp_inst1 = ExpandRVC(inst1)
+  619:         val pc0 = (f3_aligned_pc + (i << log2Ceil(coreInstBytes)).U - 2.U)
+  620:         val pc1 = (f3_aligned_pc + (i << log2Ceil(coreInstBytes)).U)
+  621: 
+  622:         val bpd_decoder0 = Module(new BranchDecode)
+  623:         bpd_decoder0.io.inst := exp_inst0
+  624:         bpd_decoder0.io.pc   := pc0
+  625:         val bpd_decoder1 = Module(new BranchDecode)
+  626:         bpd_decoder1.io.inst := exp_inst1
+  627:         bpd_decoder1.io.pc   := pc1
+  628: 
+  629:         when (bank_prev_is_half) {
+  630:           bank_insts(w)                := inst0
+  631:           f3_fetch_bundle.insts(i)     := inst0
+  632:           f3_fetch_bundle.exp_insts(i) := exp_inst0
+  633:           bpu.io.pc                    := pc0
+  634:           brsigs                       := bpd_decoder0.io.out
+  635:           f3_fetch_bundle.edge_inst(b) := true.B
+  636:           if (b > 0) {
+  637:             val inst0b     = Cat(bank_data(15,0), last_inst)
+  638:             val exp_inst0b = ExpandRVC(inst0b)
+  639:             val bpd_decoder0b = Module(new BranchDecode)
+  640:             bpd_decoder0b.io.inst := exp_inst0b
+  641:             bpd_decoder0b.io.pc   := pc0
+  642: 
+  643:             when (f3_bank_mask(b-1)) {
+  644:               bank_insts(w)                := inst0b
+  645:               f3_fetch_bundle.insts(i)     := inst0b
+  646:               f3_fetch_bundle.exp_insts(i) := exp_inst0b
+  647:               brsigs                       := bpd_decoder0b.io.out
+  648:             }
+  649:           }
+  650:         } .otherwise {
+  651:           bank_insts(w)                := inst1
+  652:           f3_fetch_bundle.insts(i)     := inst1
+  653:           f3_fetch_bundle.exp_insts(i) := exp_inst1
+  654:           bpu.io.pc                    := pc1
+  655:           brsigs                       := bpd_decoder1.io.out
+  656:           f3_fetch_bundle.edge_inst(b) := false.B
+  657:         }
+  658:         valid := true.B
+  659:       } else {
+  660:         val inst = Wire(UInt(32.W))
+  661:         val exp_inst = ExpandRVC(inst)
+  662:         val pc = f3_aligned_pc + (i << log2Ceil(coreInstBytes)).U
+  663:         val bpd_decoder = Module(new BranchDecode)
+  664:         bpd_decoder.io.inst := exp_inst
+  665:         bpd_decoder.io.pc   := pc
+  666: 
+  667:         bank_insts(w)                := inst
+  668:         f3_fetch_bundle.insts(i)     := inst
+  669:         f3_fetch_bundle.exp_insts(i) := exp_inst
+  670:         bpu.io.pc                    := pc
+  671:         brsigs                       := bpd_decoder.io.out
+  672:         if (w == 1) {
+  673:           // Need special case since 0th instruction may carry over the wrap around
+  674:           inst  := bank_data(47,16)
+  675:           valid := bank_prev_is_half || !(bank_mask(0) && !isRVC(bank_insts(0)))
+  676:         } else if (w == bankWidth - 1) {
+  677:           inst  := Cat(0.U(16.W), bank_data(bankWidth*16-1,(bankWidth-1)*16))
+  678:           valid := !((bank_mask(w-1) && !isRVC(bank_insts(w-1))) ||
+  679:             !isRVC(inst))
+  680:         } else {
+  681:           inst  := bank_data(w*16+32-1,w*16)
+  682:           valid := !(bank_mask(w-1) && !isRVC(bank_insts(w-1)))
+  683:         }
+  684:       }
+  685: 
+  686:       f3_is_rvc(i) := isRVC(bank_insts(w))
+  687: 
+  688: 
+  689:       bank_mask(w) := f3.io.deq.valid && f3_imemresp.mask(i) && valid && !redirect_found
+  690:       f3_mask  (i) := f3.io.deq.valid && f3_imemresp.mask(i) && valid && !redirect_found

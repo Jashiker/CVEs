@@ -1,0 +1,66 @@
+{
+  "finding": "BOOM_H033_RVC_MISA_C_GAP",
+  "title": "BOOM v3 compressed RVC instructions execute with misa.C=0",
+  "target": "BOOM",
+  "status": "DYNAMIC_BEHAVIOR_CONFIRMED / CONFIG_ONLY_WEAK_SUBMISSION_CANDIDATE",
+  "severity": "low (configuration-dependent)",
+  "cwe": "CWE-703",
+  "runner": "run_boom_cpu_poc",
+  "config": "misa",
+  "date": "2026-12-19",
+  "poc_ids": [
+    "P001"
+  ],
+  "poc_records": [
+    {
+      "poc_id": "P001",
+      "label": "RVC pair executes with misa.C=0",
+      "verdict": "triggered",
+      "triggered": true,
+      "control_ok": true,
+      "observed": {
+        "observe_regs": [
+          10,
+          11,
+          13
+        ],
+        "regs": {
+          "10": {
+            "trigger": {
+              "value": 24589
+            },
+            "control": {
+              "value": 2989
+            }
+          },
+          "11": {
+            "trigger": {
+              "value": 0
+            },
+            "control": {
+              "value": 2
+            }
+          },
+          "13": {
+            "trigger": {
+              "value": 1315113
+            },
+            "control": {
+              "value": 1315113
+            }
+          }
+        },
+        "diff_regs": [
+          10,
+          11
+        ]
+      },
+      "replay": "REPLAY_MATCH tool=run_boom_cpu_poc x10:24589/2989 x11:0/2 x13:1315113/1315113"
+    }
+  ],
+  "source_experiments": [
+    "experiments/candidate_verification_20261219/boom_h033"
+  ],
+  "build_script": "scripts/build_boom_misa_emulator.sh",
+  "note": ""
+}

@@ -1,0 +1,28 @@
+# source: /home/kali/Documents/hwagent/necrass/spec_extra/riscv_priv_machine_25d24b1f.adoc
+# sha256: f254e9ef826a4dd4ebf96d4dc80bdc3d320d02eb0808037dde598924ef599958
+--- lines 88-91 ---
+   88: With this definition of _implemented_, disabling an extension by
+   89: clearing its bit in csr:misa[] results in the extension being considered
+   90: _not implemented_ in M-mode. For example, setting csr:misa[f]=0 results in
+   91: the ext:f[] extension being not implemented for M-mode, because the
+--- lines 194-204 ---
+  194: [NOTE]
+  195: ====
+  196: csr:misa[c] must be clear if any of the following holds:
+  197: 
+  198: * ext:zca[] is not implemented
+  199: * MXLEN=32, ext:f[] is implemented, and ext:zcf[] is not implemented
+  200: * ext:d[] is implemented, and ext:zcd[] is not implemented
+  201: ====
+  202: 
+  203: [#norm:misa_extensions_reenable_unspec]#When software enables an extension that was previously disabled, then
+  204: all state uniquely associated with that extension is UNSPECIFIED, unless otherwise specified by that extension.#
+--- lines 280-287 ---
+  280: organization. The csr:misa[] register also helps distinguish different
+  281: variants of a design.
+  282: ====
+  283: 
+  284: ==== Machine Implementation ID (csr:mimpid[]) Register
+  285: 
+  286: [#norm:mimpid_op]#The csr:mimpid[] CSR provides a unique encoding of the version of the
+  287: processor implementation.#

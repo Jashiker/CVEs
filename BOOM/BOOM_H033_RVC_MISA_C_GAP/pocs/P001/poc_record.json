@@ -1,0 +1,128 @@
+{
+  "poc_id": "P001",
+  "tool": "run_boom_cpu_poc",
+  "target": "boom",
+  "poc_type": "cpu",
+  "witness_level": "full-core",
+  "fault_component": "unknown",
+  "software_precondition": "unknown",
+  "verdict": "triggered",
+  "triggered": true,
+  "control_ok": true,
+  "control_kind": "trigger_vs_control_program",
+  "expected": {
+    "comparison": "tohost_exit_code"
+  },
+  "observed": {
+    "observe_regs": [
+      10,
+      11,
+      13
+    ],
+    "regs": {
+      "10": {
+        "trigger": {
+          "value": 24589
+        },
+        "control": {
+          "value": 2989
+        }
+      },
+      "11": {
+        "trigger": {
+          "value": 0
+        },
+        "control": {
+          "value": 2
+        }
+      },
+      "13": {
+        "trigger": {
+          "value": 1315113
+        },
+        "control": {
+          "value": 1315113
+        }
+      }
+    },
+    "diff_regs": [
+      10,
+      11
+    ]
+  },
+  "observe": {},
+  "setup": "",
+  "program_sha": "5e6754969b04c5c9",
+  "control_sha": "4f6d27002d67195e",
+  "trigger_hex": [
+    "0180006f",
+    "342025f3",
+    "34102673",
+    "00001537",
+    "bad50513",
+    "0480006f",
+    "00000537",
+    "00050513",
+    "000005b7",
+    "00058593",
+    "800002b7",
+    "00428293",
+    "02029293",
+    "0202d293",
+    "30529073",
+    "001412b7",
+    "12928293",
+    "30129073",
+    "301026f3",
+    "00010001",
+    "00006537",
+    "00d50513",
+    "0040006f",
+    "0000006f"
+  ],
+  "control_hex": [
+    "0180006f",
+    "342025f3",
+    "34102673",
+    "00001537",
+    "bad50513",
+    "0400006f",
+    "00000537",
+    "00050513",
+    "000005b7",
+    "00058593",
+    "800002b7",
+    "00428293",
+    "02029293",
+    "0202d293",
+    "30529073",
+    "001412b7",
+    "12928293",
+    "30129073",
+    "301026f3",
+    "00000000",
+    "0040006f",
+    "0000006f"
+  ],
+  "replayable": true,
+  "trigger_src": "def gen():\n    return [25165935,874522099,873473651,5431,3134522643,75497583,1335,328979,1463,361875,2147484343,4358803,33723027,33739411,810717299,1315511,311591571,806522995,806364915,65537,25911,13960467,4194415,111]\n",
+  "control_src": "def gen():\n    return [25165935,874522099,873473651,5431,3134522643,67108975,1335,328979,1463,361875,2147484343,4358803,33723027,33739411,810717299,1315511,311591571,806522995,806364915,0,4194415,111]\n",
+  "args": {
+    "observe_regs": [
+      10,
+      11,
+      13
+    ],
+    "timeout_s": 90,
+    "config": "misa"
+  },
+  "raw": "BOOM_CPU_POC triggered=True control_ok=True trigger_ok=True diff_regs=[10, 11] trigger/control values: x10:24589/2989, x11:0/2, x13:1315113/1315113",
+  "dut_patches": [],
+  "program_diff": {
+    "trigger_len": 24,
+    "control_len": 22,
+    "diff_words": 6,
+    "first_diff": 5,
+    "identical": false
+  }
+}

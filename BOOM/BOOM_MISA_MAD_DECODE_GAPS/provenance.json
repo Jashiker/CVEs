@@ -1,0 +1,158 @@
+{
+  "finding": "BOOM_MISA_MAD_DECODE_GAPS",
+  "title": "BOOM v3 M/A/D extension decode gaps with misa disabled",
+  "target": "BOOM",
+  "status": "DYNAMIC_BEHAVIOR_CONFIRMED / CONFIG_ONLY_WEAK_SUBMISSION_CANDIDATE",
+  "severity": "low (configuration-dependent)",
+  "cwe": "CWE-703",
+  "runner": "run_boom_cpu_poc",
+  "config": "misa",
+  "date": "2026-12-19",
+  "poc_ids": [
+    "P001",
+    "P002",
+    "P003"
+  ],
+  "poc_records": [
+    {
+      "poc_id": "P001",
+      "label": "M extension: MUL executes with misa.M=0",
+      "verdict": "triggered",
+      "triggered": true,
+      "control_ok": true,
+      "observed": {
+        "observe_regs": [
+          10,
+          11,
+          13
+        ],
+        "regs": {
+          "10": {
+            "trigger": {
+              "value": 15
+            },
+            "control": {
+              "value": 2989
+            }
+          },
+          "11": {
+            "trigger": {
+              "value": 3
+            },
+            "control": {
+              "value": 2
+            }
+          },
+          "13": {
+            "trigger": {
+              "value": 1311021
+            },
+            "control": {
+              "value": 1311021
+            }
+          }
+        },
+        "diff_regs": [
+          10,
+          11
+        ]
+      },
+      "replay": "REPLAY_MATCH tool=run_boom_cpu_poc x10:15/2989 x11:3/2 x13:1311021/1311021"
+    },
+    {
+      "poc_id": "P002",
+      "label": "A extension: LR.W executes with misa.A=0",
+      "verdict": "triggered",
+      "triggered": true,
+      "control_ok": true,
+      "observed": {
+        "observe_regs": [
+          10,
+          11,
+          13
+        ],
+        "regs": {
+          "10": {
+            "trigger": {
+              "value": 287454020
+            },
+            "control": {
+              "value": 2989
+            }
+          },
+          "11": {
+            "trigger": {
+              "value": 0
+            },
+            "control": {
+              "value": 2
+            }
+          },
+          "13": {
+            "trigger": {
+              "value": 1315116
+            },
+            "control": {
+              "value": 1315116
+            }
+          }
+        },
+        "diff_regs": [
+          10,
+          11
+        ]
+      },
+      "replay": "REPLAY_MATCH tool=run_boom_cpu_poc x10:287454020/2989 x11:0/2 x13:1315116/1315116"
+    },
+    {
+      "poc_id": "P003",
+      "label": "D extension: FCVT.S.D executes with misa.D=0,F=1",
+      "verdict": "triggered",
+      "triggered": true,
+      "control_ok": true,
+      "observed": {
+        "observe_regs": [
+          10,
+          11,
+          13
+        ],
+        "regs": {
+          "10": {
+            "trigger": {
+              "value": 1065353216
+            },
+            "control": {
+              "value": 2989
+            }
+          },
+          "11": {
+            "trigger": {
+              "value": 0
+            },
+            "control": {
+              "value": 2
+            }
+          },
+          "13": {
+            "trigger": {
+              "value": 1315109
+            },
+            "control": {
+              "value": 1315109
+            }
+          }
+        },
+        "diff_regs": [
+          10,
+          11
+        ]
+      },
+      "replay": "REPLAY_MATCH tool=run_boom_cpu_poc x10:1065353216/2989 x11:0/2 x13:1315109/1315109"
+    }
+  ],
+  "source_experiments": [
+    "experiments/candidate_verification_20261219/boom_misa"
+  ],
+  "build_script": "scripts/build_boom_misa_emulator.sh",
+  "note": ""
+}
