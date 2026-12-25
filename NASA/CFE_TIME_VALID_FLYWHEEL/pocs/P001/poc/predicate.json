@@ -1,0 +1,5 @@
+{
+  "oracle": "state_change",
+  "expected": "After accepted SET_STATE(VALID) following SET_STATE(FLYWHEEL), CFE_TIME_SetState publishes ClockSetState=WAS_SET and ClockFlyState=IS_FLY (CalculateState returns FLYWHEEL) with Forced2Fly=false.",
+  "timeout_ms": 60000
+}

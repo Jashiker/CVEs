@@ -1,0 +1,9 @@
+# source: apps/sample_app/fsw/src/sample_app_cmds.c
+# sha256: b20b3c901ab0f19fecfd57fb85b060b7130a461bf2390c8ea1af211f3e0e7024
+155:     SAMPLE_APP_Data.CmdCounter++;
+156:     CFE_EVS_SendEvent(SAMPLE_APP_VALUE_INF_EID, CFE_EVS_EventType_INFORMATION,
+157:                       "SAMPLE_APP: ValU32=%lu, ValI16=%d, ValStr=%s", (unsigned long)Msg->Payload.ValU32,
+158:                       (int)Msg->Payload.ValI16, Msg->Payload.ValStr);
+159: 
+160:     return CFE_SUCCESS;
+161: }

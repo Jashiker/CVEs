@@ -1,0 +1,19 @@
+{
+  "binary_sha256": "abbc4bd528d7aab5f6146767a01647dc5fc64bdd893cec4ab5fd1ae26f40b927",
+  "campaign_id": "cfs-7.0.0-core-qemu-20261224T132225Z-b72f57c5",
+  "cwe": "CWE-665 / CWE-20",
+  "finding": "NASA-CFE-TIME-VALID-FLYWHEEL",
+  "novelty": "Potential new finding; no exact public issue/CVE found.",
+  "poc_id": "P001",
+  "poc_sha256": "19e5b2cf3050ef71075968f617e5b1cb3e0acfd2eddfbbf8b75695f7d1c20316",
+  "product": "Core Flight System (cFS)",
+  "qemu_image": "cfs-qemu:7.0.0",
+  "severity": "medium",
+  "source": "cfe/modules/time/fsw/src/cfe_time_utils.c",
+  "source_sha256": "e309348e7051a1fb39902e180c501dc5ae5c74af8510e261f6b8e819aefd9243",
+  "title": "CFE_TIME_SetState(VALID) leaves flywheel state latched after FLYWHEEL",
+  "upstream_dev_commit": "83c80b5ac22e176d9574298a5733adfec8992cbe",
+  "vendor": "NASA",
+  "verification": "host-validated; 4/4 fresh Docker/QEMU replays triggered",
+  "version": "7.0.0"
+}

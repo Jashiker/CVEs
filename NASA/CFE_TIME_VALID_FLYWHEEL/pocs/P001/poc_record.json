@@ -1,0 +1,19 @@
+{
+  "control_ok": true,
+  "expected": "After SET_STATE(VALID), ClockFlyState and ServerFlyState are cleared and CalculateState returns VALID.",
+  "frames_sha256": "3f3b1e07c8706a29d12412c7004056fd85ea5524aa2e41ffe0e9f49077115b22",
+  "observed": "After FLYWHEEL -> VALID: ClockSetState=WAS_SET, ClockFlyState=IS_FLY, ServerFlyState=IS_FLY, Forced2Fly=false, CalculateState=FLYWHEEL.",
+  "oracle": "state_change",
+  "poc_id": "P001",
+  "poc_sha256": "19e5b2cf3050ef71075968f617e5b1cb3e0acfd2eddfbbf8b75695f7d1c20316",
+  "poc_type": "script",
+  "replay_count": 4,
+  "replay_successes": 4,
+  "replayable": true,
+  "source": "cfe/modules/time/fsw/src/cfe_time_utils.c",
+  "source_sha256": "e309348e7051a1fb39902e180c501dc5ae5c74af8510e261f6b8e819aefd9243",
+  "target": "cfs-7.0.0-core-qemu",
+  "tool": "miner.poc_runner",
+  "triggered": true,
+  "verdict": "triggered"
+}

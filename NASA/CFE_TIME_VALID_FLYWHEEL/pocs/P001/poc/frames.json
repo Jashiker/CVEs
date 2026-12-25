@@ -1,0 +1,17 @@
+{
+  "frames": [
+    {
+      "delay_ms": 250,
+      "endpoint": "udp:127.0.0.1:1234",
+      "frame_hex": "1805c001000304fb0100",
+      "sequence": 1
+    },
+    {
+      "delay_ms": 250,
+      "endpoint": "udp:127.0.0.1:1234",
+      "frame_hex": "1805c002000304fc0000",
+      "sequence": 2
+    }
+  ],
+  "hypothesis_id": "time_events-valid-does-not-clear-flywheel"
+}

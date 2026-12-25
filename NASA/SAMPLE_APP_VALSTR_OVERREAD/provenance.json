@@ -1,0 +1,19 @@
+{
+  "binary_sha256": "abbc4bd528d7aab5f6146767a01647dc5fc64bdd893cec4ab5fd1ae26f40b927",
+  "campaign_id": "cfs-7.0.0-core-qemu-20261224T132225Z-b72f57c5",
+  "cwe": "CWE-125 / CWE-200",
+  "finding": "NASA-SAMPLE-APP-VALSTR-OVERREAD",
+  "novelty": "Potential new technical defect; CVE eligibility uncertain due to sample-app scope and low demonstrated impact.",
+  "poc_id": "P001",
+  "poc_sha256": "b2b017ea315b47f05116ae47d82bba4fd97c5ca4f06fdaeddca895eb6eb5c672",
+  "product": "Core Flight System (cFS)",
+  "qemu_image": "cfs-qemu:7.0.0",
+  "severity": "low",
+  "source": "apps/sample_app/fsw/src/sample_app_cmds.c",
+  "source_sha256": "b20b3c901ab0f19fecfd57fb85b060b7130a461bf2390c8ea1af211f3e0e7024",
+  "title": "SAMPLE_APP DISPLAY_PARAM non-NUL ValStr causes out-of-bounds read",
+  "upstream_dev_commit": "83c80b5ac22e176d9574298a5733adfec8992cbe",
+  "vendor": "NASA",
+  "verification": "host-validated; 4/4 fresh Docker/QEMU replays triggered",
+  "version": "7.0.0"
+}

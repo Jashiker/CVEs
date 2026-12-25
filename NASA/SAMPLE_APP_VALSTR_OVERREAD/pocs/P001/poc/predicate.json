@@ -1,0 +1,5 @@
+{
+  "oracle": "info_leak",
+  "expected": "Trigger emits ValStr=AAAAA\\xff\\xff while matched NUL-terminated control emits only ValStr=AAAAA; exact 24-byte command is accepted.",
+  "timeout_ms": 60000
+}

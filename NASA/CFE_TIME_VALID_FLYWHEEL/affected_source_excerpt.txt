@@ -1,0 +1,26 @@
+# source: cfe/modules/time/fsw/src/cfe_time_utils.c
+# sha256: e309348e7051a1fb39902e180c501dc5ae5c74af8510e261f6b8e819aefd9243
+749:     **    set a global flag so that we can choose to ignore time
+750:     **    updates until we get another clock state command...
+751:     */
+752:     if (NewState == CFE_TIME_ClockState_FLYWHEEL)
+753:     {
+754:         CFE_TIME_Global.Forced2Fly = true;
+755:         RefState->ClockFlyState    = CFE_TIME_FlywheelState_IS_FLY;
+756: #if (CFE_PLATFORM_TIME_CFG_SERVER == true)
+757:         CFE_TIME_Global.ServerFlyState = CFE_TIME_FlywheelState_IS_FLY;
+758: #endif
+759:     }
+760:     else if (NewState == CFE_TIME_ClockState_VALID)
+761:     {
+762:         CFE_TIME_Global.Forced2Fly = false;
+763:         RefState->ClockSetState    = CFE_TIME_SetState_WAS_SET;
+764:     }
+765:     else
+766:     {
+767:         CFE_TIME_Global.Forced2Fly = false;
+768:         RefState->ClockSetState    = CFE_TIME_SetState_NOT_SET;
+769:     }
+770: 
+771:     /*
+772:     ** Time has changed, force anyone reading time to retry...

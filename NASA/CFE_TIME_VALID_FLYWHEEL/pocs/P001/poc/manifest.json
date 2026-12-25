@@ -1,0 +1,32 @@
+{
+  "binary_sha256": null,
+  "build_command": null,
+  "compile_flags": [],
+  "entrypoint": "poc.py",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "76bf333a743f16ed778b769da5c7b5f3e7ad990f28780c5d94f48f03a8618755"
+    },
+    {
+      "path": "frames.json",
+      "sha256": "3f3b1e07c8706a29d12412c7004056fd85ea5524aa2e41ffe0e9f49077115b22"
+    },
+    {
+      "path": "poc.py",
+      "sha256": "19e5b2cf3050ef71075968f617e5b1cb3e0acfd2eddfbbf8b75695f7d1c20316"
+    },
+    {
+      "path": "predicate.json",
+      "sha256": "f02ff4ff363fdc166e2a1a2d48e4067331d4637ddb8a51c7705bc88a1c31607d"
+    },
+    {
+      "path": "target.json",
+      "sha256": "b38dceec84afa9db219e542847d3ea1b19dda5f0ca9e130793b923ffb0b0a3f3"
+    }
+  ],
+  "hypothesis_id": "time_events-valid-does-not-clear-flywheel",
+  "kind": "script",
+  "run_command": "python3 poc/poc.py",
+  "toolchain_image": null
+}

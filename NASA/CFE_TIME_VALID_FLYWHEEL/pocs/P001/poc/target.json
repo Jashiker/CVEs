@@ -1,0 +1,8 @@
+{
+  "target_id": "cfs-7.0.0-core-qemu",
+  "source_sha256": "5e82adf8cfe0814cf0a56741ea9435ca0e2805e931bd8c0eb5af8ee1384248fd",
+  "binary_sha256": "abbc4bd528d7aab5f6146767a01647dc5fc64bdd893cec4ab5fd1ae26f40b927",
+  "build_command": "python3 /workspace/qemu_runtime.py start --manifest /workspace/qemu_assets/manifest.json --timeout 120",
+  "run_command": "python3 /workspace/qemu_runtime.py start --manifest /workspace/qemu_assets/manifest.json --timeout 120",
+  "cwd": "/workspace"
+}

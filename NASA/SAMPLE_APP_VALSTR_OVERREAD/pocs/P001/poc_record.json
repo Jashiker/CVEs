@@ -1,0 +1,19 @@
+{
+  "control_ok": true,
+  "expected": "Event output remains confined to the 10-byte ValStr field.",
+  "frames_sha256": "499e07330e27422c95e1eae77ad5cfef6187fcad1ad7019f7823c7a821654a4d",
+  "observed": "Trigger emits ValStr=AAAAA\\xff\\xff while the matched NUL-terminated control emits ValStr=AAAAA.",
+  "oracle": "info_leak",
+  "poc_id": "P001",
+  "poc_sha256": "b2b017ea315b47f05116ae47d82bba4fd97c5ca4f06fdaeddca895eb6eb5c672",
+  "poc_type": "script",
+  "replay_count": 4,
+  "replay_successes": 4,
+  "replayable": true,
+  "source": "apps/sample_app/fsw/src/sample_app_cmds.c",
+  "source_sha256": "b20b3c901ab0f19fecfd57fb85b060b7130a461bf2390c8ea1af211f3e0e7024",
+  "target": "cfs-7.0.0-core-qemu",
+  "tool": "miner.poc_runner",
+  "triggered": true,
+  "verdict": "triggered"
+}
