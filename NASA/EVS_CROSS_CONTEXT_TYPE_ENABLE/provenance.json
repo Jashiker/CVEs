@@ -1,0 +1,20 @@
+{
+  "binary_sha256": "abbc4bd528d7aab5f6146767a01647dc5fc64bdd893cec4ab5fd1ae26f40b927",
+  "campaign_id": "cfs-7.0.0-core-qemu-20261225T160002Z-07b97ae9",
+  "cwe": "CWE-20 / CWE-284",
+  "finding": "NASA-EVS-CROSS-CONTEXT-TYPE-ENABLE",
+  "novelty": "No exact public issue or CVE found during GitHub/nasa-cFE and CVE/VulDB searches.",
+  "poc_id": "P001",
+  "poc_sha256": "5841d74c85600dc1b5082bc180626af49ea92664975107bb1d1559f2e7a808f7",
+  "product": "Core Flight System (cFS)",
+  "qemu_image": "cfs-qemu:7.0.0",
+  "severity": "low",
+  "source": "cfe/modules/evs/fsw/src/cfe_evs_utils.c",
+  "source_sha256": "3d86fe0c441da2f9c061e748f561ccb5902324ebf4397cd26aba46ef6a945295",
+  "target": "cfs-7.0.0-core-qemu",
+  "title": "EVS event-type filtering uses the caller context instead of the target application",
+  "upstream_dev_commit": "83c80b5ac22e176d9574298a5733adfec8992cbe",
+  "vendor": "NASA",
+  "verification": "host-validated; 3/3 fresh Docker/QEMU replays triggered",
+  "version": "7.0.0"
+}

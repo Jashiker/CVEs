@@ -1,0 +1,19 @@
+{
+  "control_ok": true,
+  "expected": "Events generated for a target application are filtered using that target application's EventTypesActive configuration.",
+  "frames_sha256": "795164f668b4d8dbbd99ee54b881b627e2c538418d8c6b9c4e0c7db18569affb",
+  "observed": "With target CFE_EVS unchanged, identical event-4 calls are logged while caller CFE_SB has INFORMATION enabled and suppressed after CFE_SB alone disables INFORMATION.",
+  "oracle": "validation_bypass",
+  "poc_id": "P001",
+  "poc_sha256": "5841d74c85600dc1b5082bc180626af49ea92664975107bb1d1559f2e7a808f7",
+  "poc_type": "script",
+  "replay_count": 3,
+  "replay_successes": 3,
+  "replayable": true,
+  "source": "cfe/modules/evs/fsw/src/cfe_evs_utils.c",
+  "source_sha256": "3d86fe0c441da2f9c061e748f561ccb5902324ebf4397cd26aba46ef6a945295",
+  "target": "cfs-7.0.0-core-qemu",
+  "tool": "miner.poc_runner",
+  "triggered": true,
+  "verdict": "triggered"
+}

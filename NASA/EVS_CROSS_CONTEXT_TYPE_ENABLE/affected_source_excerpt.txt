@@ -1,0 +1,42 @@
+# cfe/modules/evs/fsw/src/cfe_evs_utils.c
+
+  187: bool EVS_IsFiltered(EVS_AppData_t *AppDataPtr, uint16 EventID, CFE_EVS_EventType_Enum_t EventType)
+  188: {
+  189:     EVS_BinFilter_t     *FilterPtr;
+  190:     bool                Filtered = false;
+  191:     char                AppName[OS_MAX_API_NAME];
+  192: 
+  193:     if (AppDataPtr->ActiveFlag == false)
+  194:     {
+  195:         /* All events are disabled for this application */
+  196:         Filtered = true;
+  197:     }
+  198:     else
+  199:     {
+  200:         Filtered = !CFE_EVS_GetTypeEnable(EventType);
+  201:     }
+
+# cfe/modules/evs/fsw/src/cfe_evs_task.c
+
+ 1317: bool CFE_EVS_GetTypeEnable(CFE_EVS_EventType_Enum_t EventType)
+ 1318: {
+ 1319:     CFE_ES_AppId_t AppId;
+ 1320:     EVS_AppData_t *AppDataPtr;
+ 1321:     size_t         Index;
+ 1322: 
+ 1323:     /*Get App ID*/
+ 1324:     CFE_ES_GetAppID(&AppId);
+ 1325: 
+ 1326:     /*Use App ID to get AppDataPtr*/
+ 1327:     AppDataPtr = EVS_GetAppDataByID(AppId);
+ 1328: 
+ 1329:     /*Convert to an array index*/
+ 1330:     Index = CFE_EVS_EventTypeToArrayIndex(EventType);
+ 1331: 
+ 1332:     /*Bounds and null check*/
+ 1333:     if (AppDataPtr != NULL && Index < sizeof(AppDataPtr->EventTypesActive))
+ 1334:     {
+ 1335:         return AppDataPtr->EventTypesActive[Index];
+ 1336:     }
+ 1337: 
+ 1338:     return false;

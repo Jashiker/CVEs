@@ -1,0 +1,50 @@
+[
+  {
+    "elapsed_seconds": 26.634,
+    "evidence": "hunters/0003/evidence/poc_runs/20261225T170016Z-d7a58dd8",
+    "exit_code": 0,
+    "match": true,
+    "poc_id": "P001",
+    "stage": "predicate"
+  },
+  {
+    "elapsed_seconds": 31.102,
+    "evidence": "hunters/0003/evidence/poc_runs/20261225T170533Z-9005c9fb",
+    "exit_code": 0,
+    "match": true,
+    "poc_id": "P001",
+    "stage": "predicate"
+  },
+  {
+    "elapsed_seconds": 38.855,
+    "evidence": "hunters/0003/evidence/poc_runs/20261225T170809Z-b93b17ed",
+    "exit_code": 0,
+    "match": true,
+    "poc_id": "P001",
+    "stage": "predicate"
+  },
+  {
+    "elapsed_seconds": 26.906,
+    "evidence": "hunters/0003/evidence/poc_runs/20261225T170902Z-6d5c4973",
+    "exit_code": 0,
+    "match": true,
+    "poc_id": "P001",
+    "stage": "predicate"
+  },
+  {
+    "elapsed_seconds": 29.148,
+    "evidence": "verifiers/0003/evidence/poc_runs/20261225T171032Z-d2431acb",
+    "exit_code": 0,
+    "match": true,
+    "poc_id": "P001",
+    "stage": "predicate"
+  },
+  {
+    "evidence": "public CVEs package replay",
+    "exit_code": 0,
+    "match": true,
+    "poc_id": "P001",
+    "raw": "{\"bytes\":769,\"tag\":\"sent\"}; SourceSize=768; IngestPackets 3->4; IngestErrors=0; CommandCounter 2->3",
+    "stage": "predicate"
+  }
+]

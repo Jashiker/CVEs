@@ -1,0 +1,5 @@
+{
+  "oracle": "validation_bypass",
+  "expected": "A 769-byte UDP datagram reaches CI_LAB_DecodeInputMessage with SourceSize=768; its valid 8-byte CI_LAB NOOP prefix is accepted, IngestPackets increments once without IngestErrors, and CI_LAB_NoopCmd executes exactly once (CommandCounter +1).",
+  "timeout_ms": 120000
+}

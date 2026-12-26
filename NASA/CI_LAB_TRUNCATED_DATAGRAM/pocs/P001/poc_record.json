@@ -1,0 +1,19 @@
+{
+  "control_ok": true,
+  "expected": "Oversized UDP datagrams are rejected or explicitly reported as truncated; a retained prefix must not be accepted as a complete valid command.",
+  "frames_sha256": "493c04bbe6400008f9b9dfb3d7f73a836f10c3e3d80f5c69cb89bfb576a5123f",
+  "observed": "A 769-byte UDP datagram is reduced to SourceSize=768, accepted with IngestPackets +1 and no IngestErrors change, and executes exactly one CI_LAB NOOP (CommandCounter +1).",
+  "oracle": "validation_bypass",
+  "poc_id": "P001",
+  "poc_sha256": "abc1e1c9474854eb13366dbd2db4644a8dc007c190c536120d4977ec6e5d77c3",
+  "poc_type": "script",
+  "replay_count": 6,
+  "replay_successes": 6,
+  "replayable": true,
+  "source": "apps/ci_lab/fsw/src/ci_lab_app.c",
+  "source_sha256": "5d338097403d38005d514cc1790c58ca4750d6c71262fe321219c323601ffbd6",
+  "target": "cfs-7.0.0-core-qemu",
+  "tool": "miner.poc_runner",
+  "triggered": true,
+  "verdict": "triggered"
+}

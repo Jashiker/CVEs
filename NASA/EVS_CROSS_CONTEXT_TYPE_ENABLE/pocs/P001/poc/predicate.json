@@ -1,0 +1,5 @@
+{
+  "oracle": "validation_bypass",
+  "expected": "With caller CFE_SB enabled, two identical injected EVS-targeted informational events (event 4, APPID 1114114) are logged; after CFE_SB disables INFORMATION, the third identical event is suppressed. The normal SB event-4 control is logged once in each enabled phase.",
+  "timeout_ms": 60000
+}

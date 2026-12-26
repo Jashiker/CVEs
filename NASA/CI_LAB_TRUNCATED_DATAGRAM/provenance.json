@@ -1,0 +1,20 @@
+{
+  "binary_sha256": "abbc4bd528d7aab5f6146767a01647dc5fc64bdd893cec4ab5fd1ae26f40b927",
+  "campaign_id": "cfs-7.0.0-core-qemu-20261225T160002Z-07b97ae9",
+  "cwe": "CWE-20 / CWE-240",
+  "finding": "NASA-CI-LAB-TRUNCATED-DATAGRAM",
+  "novelty": "No exact public issue or CVE found during GitHub/nasa-cFS and CVE/VulDB searches.",
+  "poc_id": "P001",
+  "poc_sha256": "abc1e1c9474854eb13366dbd2db4644a8dc007c190c536120d4977ec6e5d77c3",
+  "product": "Core Flight System (cFS)",
+  "qemu_image": "cfs-qemu:7.0.0",
+  "severity": "medium",
+  "source": "apps/ci_lab/fsw/src/ci_lab_app.c",
+  "source_sha256": "5d338097403d38005d514cc1790c58ca4750d6c71262fe321219c323601ffbd6",
+  "target": "cfs-7.0.0-core-qemu",
+  "title": "CI_LAB silently truncates oversized UDP datagrams and accepts the retained prefix",
+  "upstream_dev_commit": "83c80b5ac22e176d9574298a5733adfec8992cbe",
+  "vendor": "NASA",
+  "verification": "host-validated; 6/6 fresh Docker/QEMU replays triggered",
+  "version": "7.0.0"
+}

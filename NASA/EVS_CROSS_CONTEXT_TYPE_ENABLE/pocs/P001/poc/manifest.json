@@ -1,0 +1,28 @@
+{
+  "hypothesis_id": "time_events-evs-cross-context-type-enable",
+  "kind": "script",
+  "entrypoint": "poc.py",
+  "run_command": "python3 poc/poc.py",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "120ec113c137be7f8027030b2cdaa714e16e6e5dcddf77725eb07aaf959b8a2a"
+    },
+    {
+      "path": "frames.json",
+      "sha256": "795164f668b4d8dbbd99ee54b881b627e2c538418d8c6b9c4e0c7db18569affb"
+    },
+    {
+      "path": "poc.py",
+      "sha256": "49cebb4a44c1a7da0ec97bcafc42dea94bb8dacd6b636f4805b819554c64a7d9"
+    },
+    {
+      "path": "predicate.json",
+      "sha256": "aa35f6fbd6f815124ab98b08432f9822a15e028c39ba67c65267204e513030a7"
+    },
+    {
+      "path": "target.json",
+      "sha256": "efcbb5a2f32dc82ed58d81daf4571828cf51d9e83f84af7e6d2b36b87d36d993"
+    }
+  ]
+}

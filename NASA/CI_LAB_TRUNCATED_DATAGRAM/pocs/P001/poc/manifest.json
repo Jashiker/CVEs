@@ -1,0 +1,36 @@
+{
+  "hypothesis_id": "command_ingress-passthrough-truncated-datagram",
+  "kind": "script",
+  "entrypoint": "poc.py",
+  "run_command": "python3 poc/poc.py",
+  "build_command": null,
+  "toolchain_image": null,
+  "compile_flags": [],
+  "binary_sha256": null,
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "b331f0a6a030a0bfd28fa0291a1a7448c697955082a5212f13b52d4759d7415c"
+    },
+    {
+      "path": "frames.json",
+      "sha256": "493c04bbe6400008f9b9dfb3d7f73a836f10c3e3d80f5c69cb89bfb576a5123f"
+    },
+    {
+      "path": "observer.gdb",
+      "sha256": "70517fd40fbd367589583278f3e4d11dc4a3535a2efe4cf283a20fdbf8f66905"
+    },
+    {
+      "path": "poc.py",
+      "sha256": "fce2e7da3278d55851d327227644df966ba10f64514b60253b0511d424640b06"
+    },
+    {
+      "path": "predicate.json",
+      "sha256": "f6d4d0d994c06b867790da2465c392c385bca45d39d1df1169b636ec8ee2dfe0"
+    },
+    {
+      "path": "target.json",
+      "sha256": "b38dceec84afa9db219e542847d3ea1b19dda5f0ca9e130793b923ffb0b0a3f3"
+    }
+  ]
+}

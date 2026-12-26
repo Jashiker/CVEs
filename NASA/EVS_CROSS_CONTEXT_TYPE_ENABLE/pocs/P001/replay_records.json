@@ -1,0 +1,26 @@
+[
+  {
+    "elapsed_seconds": 34.381,
+    "evidence": "hunters/0020/evidence/poc_runs/20261225T215157Z-c0bd0f53",
+    "exit_code": 0,
+    "match": true,
+    "poc_id": "P001",
+    "stage": "predicate"
+  },
+  {
+    "elapsed_seconds": 38.749,
+    "evidence": "verifiers/0020/evidence/poc_runs/20261225T215303Z-dd900116",
+    "exit_code": 0,
+    "match": true,
+    "poc_id": "P001",
+    "stage": "predicate"
+  },
+  {
+    "evidence": "public CVEs package replay",
+    "exit_code": 0,
+    "match": true,
+    "poc_id": "P001",
+    "raw": "predicate=true; normal_enabled_count=2; injected_event4_count=2; CONTROL_ENABLED/INJECT_ENABLED/INJECT_DISABLED",
+    "stage": "predicate"
+  }
+]
