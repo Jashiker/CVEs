@@ -1,25 +1,46 @@
-# EVS cross-context event-type filtering
+# EVS caller-context filtering PoC
 
-Target: calibrated `cfs-7.0.0-core-qemu` AArch64 cFS guest.
+This package builds the real upstream NASA cFS v7.0.0 bundle and runs the
+unmodified native pc-linux simulation. It uses only the real CI_LAB uplink,
+CFE_EVS commands, and CFE_TBL commands. It does not use GDB, QEMU, private
+assets, or a synthetic application.
 
-## Scenario and invariant
+## Docker reproduction
 
-The fault is `EVS_IsFiltered()` in `cfe/modules/evs/fsw/src/cfe_evs_utils.c`: although it receives the target application's `AppDataPtr`, it calls `CFE_EVS_GetTypeEnable()`, which resolves the **current caller's** AppID and reads that application's `EventTypesActive` flags. An event generated for one application must be filtered according to the target application's configuration, not an unrelated caller's configuration.
+    docker build -t chaosark-cfs7-evs-context-p001 .
+    docker run --rm --init --sysctl fs.mqueue.msg_max=128 chaosark-cfs7-evs-context-p001
 
-The guest's normal SB informational event 4 (`v7.0.0`) provides an enabled-state control. Three identical informational events for target APPID 1114114 (`CFE_EVS`) are injected into the SB execution context using the exact binary's `CFE_EVS_SendEventWithAppID` entry and a calibrated format argument. The first two occur while caller CFE_SB has INFORMATION enabled; the third occurs after CFE_SB disables INFORMATION. Target CFE_EVS remains unchanged.
+The --sysctl fs.mqueue.msg_max=128 option is required by the real cFS sample configuration inside a default Docker namespace; a limit of 10 causes EVS pipe creation to fail. run.sh applies the option automatically.
 
-## Prerequisites and execution
+The PoC performs this real external sequence:
 
-- Linux with Python 3, `gdb-multiarch`, and the staged calibrated QEMU assets.
-- The replay tree must contain `qemu_runtime.py`, `qemu_assets/`, and this package's parent as working directory.
-- Run `python3 poc/poc.py` from the replay tree (or run this file directly from its staged package).
+1. Enables DEBUG event-type logging for CFE_TBL through the EVS command interface.
+2. Sends CFE_TBL SEND_REGISTRY for SCH_LAB.Schedule and observes CFE_TBL event
+   18. This proves that CFE_TBL DEBUG events work when executed in the CFE_TBL
+   task context.
+3. Sends CFE_TBL DUMP_REGISTRY for /cf/regdump.bin and waits until the dump file
+   contains the real SAMPLE_APP, TO_LAB, and SCH_LAB table records.
+4. Repeats the CFE_TBL SEND_REGISTRY control to prove CFE_TBL DEBUG logging still
+   works after the dump has completed.
 
-The PoC starts and stops its own QEMU instance on UDP 31834 / GDB 31835. It sends only valid cFS 7 CCSDS frames to configure caller/target event types and uses GDB to invoke the existing cross-context event API in SB's live task context. The GDB session is detached before guest shutdown.
+In the vulnerable build, the completion event expected from the ES background
+file-writer callback, CFE_TBL event 22 (or 15 when overwriting), is absent even
+though the same CFE_TBL event type is enabled and the registry dump completed.
+The callback calls CFE_EVS_SendEventWithAppID with the CFE_TBL AppID, but
+EVS_IsFiltered ignores the target AppDataPtr and calls CFE_EVS_GetTypeEnable,
+which resolves the background task's empty application context.
 
-## Observations and predicate
+## Local reproduction against a host build
 
-Baseline/control: SB's own event 4 is logged once before and once after the type configuration phases. Both injected event-4 calls in the caller-enabled phase are logged.
+    CFS_BUILD_DIR=/path/to/cfs/build-native ./run.sh --local
 
-Trigger: CFE_SB disables INFORMATION for itself while CFE_EVS remains unchanged. The identical injected event 4 is **not logged**. Calibrated disassembly confirms `CFE_EVS_GetTypeEnable` calls `CFE_ES_GetAppID` and returns `AppDataPtr->EventTypesActive[Index]` from that caller context.
+The test copies exe/cpu1 to a temporary work directory, so /cf is clean for
+every run.
 
-Expected predicate (`validation_bypass`): ordinary control event-4 count == 2 and injected event-4 count == 2 across the three injected calls, with GDB markers `CONTROL_ENABLED`, `INJECT_ENABLED`, and `INJECT_DISABLED`. This proves suppression based solely on caller configuration, not a malformed frame or target disablement. Exit 0 only when all conditions hold.
+Optional deterministic source cache:
+
+If Docker cannot reach GitHub reliably, set CFS_SOURCE_ARCHIVE_URL to an HTTP URL
+containing the exact verified upstream v7.0.0 source archive with git metadata,
+and set CFS_SOURCE_ARCHIVE_SHA256 to its SHA-256. run.sh forwards both values as
+Docker build arguments; build_target.sh still verifies the bundle and every
+submodule commit after extraction.

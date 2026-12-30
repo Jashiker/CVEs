@@ -1,0 +1,22 @@
+{
+  "captured_output_sha256": "851d05a170c066ca81621fef907800f9eef0ca070c97f85c33fe149cc901f7ee",
+  "checks": {
+    "attributed_completion_event_is_suppressed": true,
+    "cfe_tbl_debug_control_after_dump": true,
+    "cfe_tbl_debug_control_before_dump": true,
+    "registry_dump_completed": true,
+    "registry_dump_contains_real_tables": true
+  },
+  "command": "docker run --rm --init --sysctl fs.mqueue.msg_max=128 chaosark-cfs7-evs-context-p001",
+  "exit_code": 0,
+  "image": "chaosark-cfs7-evs-context-p001",
+  "image_id": "sha256:d67e148174b7d354d86d7477696ee79c806b4b1e3b2f91299400ad6ec2d8d5a0",
+  "predicate": true,
+  "source_build": {
+    "commit_verified_in_container": true,
+    "default_package_path_clones_public_github_tag": true,
+    "source_archive_used_for_authoring_validation": true,
+    "target": "upstream nasa/cFS v7.0.0"
+  },
+  "verified_at_utc": "2026-12-30T00:39:03.682804+00:00"
+}

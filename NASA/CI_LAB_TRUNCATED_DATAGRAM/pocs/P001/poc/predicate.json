@@ -1,5 +1,13 @@
 {
-  "oracle": "validation_bypass",
-  "expected": "A 769-byte UDP datagram reaches CI_LAB_DecodeInputMessage with SourceSize=768; its valid 8-byte CI_LAB NOOP prefix is accepted, IngestPackets increments once without IngestErrors, and CI_LAB_NoopCmd executes exactly once (CommandCounter +1).",
-  "timeout_ms": 120000
+  "exit_zero_only_when": [
+    "the core reports CFE_ES_Main entering OPERATIONAL state",
+    "exactly two CI_LAB event 5 NOOP events appear after the normal and oversized-prefix frames",
+    "exactly one CI_LAB event 8 line reports 769 (hdr) / 768 (packet) after the declared-769 frame"
+  ],
+  "expected_events": {
+    "normal_noop": "EVS Port1 ... /CI_LAB 5: CI: NOOP command. Version 7.0.0.0",
+    "oversized_prefix": "EVS Port1 ... /CI_LAB 5: CI: NOOP command. Version 7.0.0.0",
+    "truncation": "EVS Port1 ... /CI_LAB 8: CI: cmd dropped - length mismatch, 769 (hdr) / 768 (packet)"
+  },
+  "schema": 1
 }

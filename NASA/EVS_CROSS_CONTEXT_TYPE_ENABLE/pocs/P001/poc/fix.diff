@@ -1,0 +1,21 @@
+--- a/cfe/modules/evs/fsw/src/cfe_evs_utils.c
++++ b/cfe/modules/evs/fsw/src/cfe_evs_utils.c
+@@ -187,6 +187,7 @@ bool EVS_IsFiltered(EVS_AppData_t *AppDataPtr, uint16 EventID, CFE_EVS_EventType
+     EVS_BinFilter_t     *FilterPtr;
+     bool                Filtered = false;
+     char                AppName[OS_MAX_API_NAME];
++    size_t              EventTypeIndex;
+ 
+     if (AppDataPtr->ActiveFlag == false)
+     {
+@@ -197,7 +198,9 @@ bool EVS_IsFiltered(EVS_AppData_t *AppDataPtr, uint16 EventID, CFE_EVS_EventType
+     }
+     else
+     {
+-        Filtered = !CFE_EVS_GetTypeEnable(EventType);
++        EventTypeIndex = (size_t)(EventType - 1);
++        Filtered = !(EventTypeIndex < sizeof(AppDataPtr->EventTypesActive) &&
++                     AppDataPtr->EventTypesActive[EventTypeIndex]);
+     }
+ 
+     /* Is this type of event enabled for this application? */

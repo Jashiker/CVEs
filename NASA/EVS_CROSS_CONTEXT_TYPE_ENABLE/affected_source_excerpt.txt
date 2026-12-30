@@ -1,42 +1,147 @@
-# cfe/modules/evs/fsw/src/cfe_evs_utils.c
+nasa/cFS v7.0.0 EVS/TBL affected source
+cfe/modules/evs/fsw/src/cfe_evs.c sha256=2f8e1fb15f9bab0eed55eed8c25bdb2b3cbc81f268e99623ecaddb90ca2058d8
+cfe/modules/evs/fsw/src/cfe_evs_utils.c sha256=3d86fe0c441da2f9c061e748f561ccb5902324ebf4397cd26aba46ef6a945295
+cfe/modules/evs/fsw/src/cfe_evs_task.c sha256=2c312632be5924a73c5f7dcd56cb5e1832402c2f1b5b69b901da531fef0361d2
+cfe/modules/tbl/fsw/src/cfe_tbl_task_cmds.c sha256=9c16fc5f4851817b557f359ca3c025276338ae078b79b6314cdd0fd2d050922b
 
-  187: bool EVS_IsFiltered(EVS_AppData_t *AppDataPtr, uint16 EventID, CFE_EVS_EventType_Enum_t EventType)
-  188: {
-  189:     EVS_BinFilter_t     *FilterPtr;
-  190:     bool                Filtered = false;
-  191:     char                AppName[OS_MAX_API_NAME];
-  192: 
-  193:     if (AppDataPtr->ActiveFlag == false)
-  194:     {
-  195:         /* All events are disabled for this application */
-  196:         Filtered = true;
-  197:     }
-  198:     else
-  199:     {
-  200:         Filtered = !CFE_EVS_GetTypeEnable(EventType);
-  201:     }
+--- cfe/modules/evs/fsw/src/cfe_evs.c:169-207 ---
+  169  CFE_Status_t CFE_EVS_SendEventWithAppID(uint16 EventID, CFE_EVS_EventType_Enum_t EventType, CFE_ES_AppId_t AppID,
+  170                                          const char *Spec, ...)
+  171  {
+  172      int32              Status = CFE_SUCCESS;
+  173      CFE_TIME_SysTime_t Time;
+  174      va_list            Ptr;
+  175      EVS_AppData_t *    AppDataPtr;
+  176  
+  177      if (Spec == NULL)
+  178      {
+  179          return CFE_EVS_INVALID_PARAMETER;
+  180      }
+  181  
+  182      AppDataPtr = EVS_GetAppDataByID(AppID);
+  183      if (AppDataPtr == NULL)
+  184      {
+  185          Status = CFE_EVS_APP_ILLEGAL_APP_ID;
+  186      }
+  187      else if (!EVS_AppDataIsMatch(AppDataPtr, AppID))
+  188      {
+  189          /* Handler for events from apps not registered with EVS */
+  190          Status = EVS_NotRegistered(AppDataPtr, AppID);
+  191      }
+  192      else if (EVS_IsFiltered(AppDataPtr, EventID, EventType) == false)
+  193      {
+  194          if (EVS_CheckAndIncrementSquelchTokens(AppDataPtr) == true)
+  195          {
+  196              /* Get current spacecraft time */
+  197              Time = CFE_TIME_GetTime();
+  198  
+  199              /* Send the event packets */
+  200              va_start(Ptr, Spec);
+  201              EVS_GenerateEventTelemetry(AppDataPtr, EventID, EventType, &Time, Spec, Ptr);
+  202              va_end(Ptr);
+  203          }
+  204          else
+  205          {
+  206              Status = CFE_EVS_APP_SQUELCHED;
+  207          }
 
-# cfe/modules/evs/fsw/src/cfe_evs_task.c
+--- cfe/modules/evs/fsw/src/cfe_evs_utils.c:187-205 ---
+  187  bool EVS_IsFiltered(EVS_AppData_t *AppDataPtr, uint16 EventID, CFE_EVS_EventType_Enum_t EventType)
+  188  {
+  189      EVS_BinFilter_t     *FilterPtr;
+  190      bool                Filtered = false;
+  191      char                AppName[OS_MAX_API_NAME];
+  192  
+  193      if (AppDataPtr->ActiveFlag == false)
+  194      {
+  195          /* All events are disabled for this application */
+  196          Filtered = true;
+  197      }
+  198      else
+  199      {
+  200          Filtered = !CFE_EVS_GetTypeEnable(EventType);
+  201      }
+  202  
+  203      /* Is this type of event enabled for this application? */
+  204      if (Filtered == false)
+  205      {
 
- 1317: bool CFE_EVS_GetTypeEnable(CFE_EVS_EventType_Enum_t EventType)
- 1318: {
- 1319:     CFE_ES_AppId_t AppId;
- 1320:     EVS_AppData_t *AppDataPtr;
- 1321:     size_t         Index;
- 1322: 
- 1323:     /*Get App ID*/
- 1324:     CFE_ES_GetAppID(&AppId);
- 1325: 
- 1326:     /*Use App ID to get AppDataPtr*/
- 1327:     AppDataPtr = EVS_GetAppDataByID(AppId);
- 1328: 
- 1329:     /*Convert to an array index*/
- 1330:     Index = CFE_EVS_EventTypeToArrayIndex(EventType);
- 1331: 
- 1332:     /*Bounds and null check*/
- 1333:     if (AppDataPtr != NULL && Index < sizeof(AppDataPtr->EventTypesActive))
- 1334:     {
- 1335:         return AppDataPtr->EventTypesActive[Index];
- 1336:     }
- 1337: 
- 1338:     return false;
+--- cfe/modules/evs/fsw/src/cfe_evs_task.c:1317-1339 ---
+ 1317  bool CFE_EVS_GetTypeEnable(CFE_EVS_EventType_Enum_t EventType)
+ 1318  {
+ 1319      CFE_ES_AppId_t AppId;
+ 1320      EVS_AppData_t *AppDataPtr;
+ 1321      size_t         Index;
+ 1322  
+ 1323      /*Get App ID*/
+ 1324      CFE_ES_GetAppID(&AppId);
+ 1325  
+ 1326      /*Use App ID to get AppDataPtr*/
+ 1327      AppDataPtr = EVS_GetAppDataByID(AppId);
+ 1328  
+ 1329      /*Convert to an array index*/
+ 1330      Index = CFE_EVS_EventTypeToArrayIndex(EventType);
+ 1331  
+ 1332      /*Bounds and null check*/
+ 1333      if (AppDataPtr != NULL && Index < sizeof(AppDataPtr->EventTypesActive))
+ 1334      {
+ 1335          return AppDataPtr->EventTypesActive[Index];
+ 1336      }
+ 1337  
+ 1338      return false;
+ 1339  }
+
+--- cfe/modules/tbl/fsw/src/cfe_tbl_task_cmds.c:823-875 ---
+  823                                        size_t BlockSize, size_t Position)
+  824  {
+  825      CFE_TBL_RegDumpStateInfo_t *StatePtr = (CFE_TBL_RegDumpStateInfo_t *)Meta;
+  826  
+  827      /*
+  828       * Note that this runs in the context of ES background task (file writer background job)
+  829       * It does NOT run in the context of the CFE_TBL app task.
+  830       *
+  831       * Events should use CFE_EVS_SendEventWithAppID() rather than CFE_EVS_SendEvent()
+  832       * to get proper association with TBL task.
+  833       */
+  834      switch (Event)
+  835      {
+  836          case CFE_FS_FileWriteEvent_COMPLETE:
+  837              if (StatePtr->FileExisted)
+  838              {
+  839                  CFE_EVS_SendEventWithAppID(CFE_TBL_OVERWRITE_REG_DUMP_INF_EID, CFE_EVS_EventType_DEBUG,
+  840                                             CFE_TBL_Global.TableTaskAppId,
+  841                                             "Successfully overwrote '%s' with Table Registry:Size=%d,Entries=%d",
+  842                                             StatePtr->FileWrite.FileName, (int)Position, (int)RecordNum);
+  843              }
+  844              else
+  845              {
+  846                  CFE_EVS_SendEventWithAppID(CFE_TBL_WRITE_REG_DUMP_INF_EID, CFE_EVS_EventType_DEBUG,
+  847                                             CFE_TBL_Global.TableTaskAppId,
+  848                                             "Successfully dumped Table Registry to '%s':Size=%d,Entries=%d",
+  849                                             StatePtr->FileWrite.FileName, (int)Position, (int)RecordNum);
+  850              }
+  851              break;
+  852  
+  853          case CFE_FS_FileWriteEvent_RECORD_WRITE_ERROR:
+  854              CFE_EVS_SendEventWithAppID(CFE_TBL_WRITE_TBL_REG_ERR_EID, CFE_EVS_EventType_ERROR,
+  855                                         CFE_TBL_Global.TableTaskAppId, "Error writing Registry to '%s', Status=0x%08X",
+  856                                         StatePtr->FileWrite.FileName, (unsigned int)Status);
+  857              break;
+  858  
+  859          case CFE_FS_FileWriteEvent_HEADER_WRITE_ERROR:
+  860              CFE_EVS_SendEventWithAppID(CFE_TBL_WRITE_CFE_HDR_ERR_EID, CFE_EVS_EventType_ERROR,
+  861                                         CFE_TBL_Global.TableTaskAppId,
+  862                                         "Error writing cFE File Header to '%s', Status=0x%08X",
+  863                                         StatePtr->FileWrite.FileName, (unsigned int)Status);
+  864              break;
+  865  
+  866          case CFE_FS_FileWriteEvent_CREATE_ERROR:
+  867              CFE_EVS_SendEventWithAppID(CFE_TBL_CREATING_DUMP_FILE_ERR_EID, CFE_EVS_EventType_ERROR,
+  868                                         CFE_TBL_Global.TableTaskAppId, "Error creating dump file '%s', Status=0x%08X",
+  869                                         StatePtr->FileWrite.FileName, (unsigned int)Status);
+  870              break;
+  871  
+  872          default:
+  873              /* unhandled event - ignore */
+  874              break;
+  875      }

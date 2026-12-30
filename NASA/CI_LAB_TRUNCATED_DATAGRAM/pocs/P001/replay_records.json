@@ -1,50 +1,333 @@
-[
-  {
-    "elapsed_seconds": 26.634,
-    "evidence": "hunters/0003/evidence/poc_runs/20261225T170016Z-d7a58dd8",
-    "exit_code": 0,
-    "match": true,
-    "poc_id": "P001",
-    "stage": "predicate"
-  },
-  {
-    "elapsed_seconds": 31.102,
-    "evidence": "hunters/0003/evidence/poc_runs/20261225T170533Z-9005c9fb",
-    "exit_code": 0,
-    "match": true,
-    "poc_id": "P001",
-    "stage": "predicate"
-  },
-  {
-    "elapsed_seconds": 38.855,
-    "evidence": "hunters/0003/evidence/poc_runs/20261225T170809Z-b93b17ed",
-    "exit_code": 0,
-    "match": true,
-    "poc_id": "P001",
-    "stage": "predicate"
-  },
-  {
-    "elapsed_seconds": 26.906,
-    "evidence": "hunters/0003/evidence/poc_runs/20261225T170902Z-6d5c4973",
-    "exit_code": 0,
-    "match": true,
-    "poc_id": "P001",
-    "stage": "predicate"
-  },
-  {
-    "elapsed_seconds": 29.148,
-    "evidence": "verifiers/0003/evidence/poc_runs/20261225T171032Z-d2431acb",
-    "exit_code": 0,
-    "match": true,
-    "poc_id": "P001",
-    "stage": "predicate"
-  },
-  {
-    "evidence": "public CVEs package replay",
-    "exit_code": 0,
-    "match": true,
-    "poc_id": "P001",
-    "raw": "{\"bytes\":769,\"tag\":\"sent\"}; SourceSize=768; IngestPackets 3->4; IngestErrors=0; CommandCounter 2->3",
-    "stage": "predicate"
-  }
-]
+{
+  "passed_runs": 5,
+  "poc_id": "P001",
+  "runs": [
+    {
+      "captured_output_sha256": "e58deb3ef16e80def75b3dbbe7c9da43b1c12f7d472692f0873119fe5c0dcc15",
+      "duration_seconds": 3.416,
+      "evidence": {
+        "matched_lines": [
+          "1980-012-14:03:20.55332 CFE_ES_Main: CFE_ES_Main entering OPERATIONAL state",
+          "EVS Port1 1980-012-14:03:21.00309 66/1/CI_LAB 5: CI: NOOP command. Version 7.0.0.0",
+          "EVS Port1 1980-012-14:03:21.50242 66/1/CI_LAB 5: CI: NOOP command. Version 7.0.0.0",
+          "EVS Port1 1980-012-14:03:21.15301 66/1/CI_LAB 8: CI: cmd dropped - length mismatch, 769 (hdr) / 768 (packet)",
+          "EVS Port1 1980-012-14:03:21.15304 66/1/CI_LAB 10: CI_LAB: Ingest failed, status=-939524094"
+        ],
+        "noop_event_count": 2,
+        "truncation_event_count": 1
+      },
+      "executed_at_utc": "2026-12-30T00:16:19.038471+00:00",
+      "exit_code": 0,
+      "predicate": true,
+      "result": {
+        "checks": {
+          "core_reported_operational": true,
+          "normal_and_retained_prefix_noop_events": true,
+          "truncation_event_observed": true
+        },
+        "error": null,
+        "evidence": {
+          "matched_lines": [
+            "1980-012-14:03:20.55332 CFE_ES_Main: CFE_ES_Main entering OPERATIONAL state",
+            "EVS Port1 1980-012-14:03:21.00309 66/1/CI_LAB 5: CI: NOOP command. Version 7.0.0.0",
+            "EVS Port1 1980-012-14:03:21.50242 66/1/CI_LAB 5: CI: NOOP command. Version 7.0.0.0",
+            "EVS Port1 1980-012-14:03:21.15301 66/1/CI_LAB 8: CI: cmd dropped - length mismatch, 769 (hdr) / 768 (packet)",
+            "EVS Port1 1980-012-14:03:21.15304 66/1/CI_LAB 10: CI_LAB: Ingest failed, status=-939524094"
+          ],
+          "noop_event_count": 2,
+          "truncation_event_count": 1
+        },
+        "frames": {
+          "normal_noop": {
+            "ccsds_declared_length": 8,
+            "prefix_hex": "1884c00100010000",
+            "sha256": "9ce94f3c1f516638de2eb382fcbaeb1dbc63b152524beeae6b69878d4bfb6918",
+            "udp_length": 8
+          },
+          "oversized_declared_769": {
+            "ccsds_declared_length": 769,
+            "prefix_hex": "1884c00302fa0000",
+            "sha256": "61c518901e283d43ff42d7bada493425d9383118a510b7e2567508016d84b5e3",
+            "udp_length": 769
+          },
+          "oversized_noop_prefix": {
+            "ccsds_declared_length": 8,
+            "prefix_hex": "1884c00200010000",
+            "sha256": "48f52fdcaf1506e94950c1fda3dfa35f9ffda8eb05deea1b558e56348f458887",
+            "udp_length": 769
+          }
+        },
+        "predicate": true,
+        "reproduction": {
+          "poc_sha256": "8f0c57365937af7b84e4ecb8863163ee9bf0465d0006ade4554bfdae2d9b65c6",
+          "target": "upstream nasa/cFS v7.0.0, native pc-linux build",
+          "udp_endpoint": "127.0.0.1:1234"
+        }
+      },
+      "result_sha256": "a9155d5a0c0087544eac804300e603179a6f5dd8cd432d7593d75b9377eb3e20",
+      "run": 1
+    },
+    {
+      "captured_output_sha256": "f574c0a2beb1cf827e0d95a6d36e151b837a38573939dfdfcb77d619859a37db",
+      "duration_seconds": 3.516,
+      "evidence": {
+        "matched_lines": [
+          "1980-012-14:03:20.60337 CFE_ES_Main: CFE_ES_Main entering OPERATIONAL state",
+          "EVS Port1 1980-012-14:03:21.05281 66/1/CI_LAB 5: CI: NOOP command. Version 7.0.0.0",
+          "EVS Port1 1980-012-14:03:21.55207 66/1/CI_LAB 5: CI: NOOP command. Version 7.0.0.0",
+          "EVS Port1 1980-012-14:03:21.20245 66/1/CI_LAB 8: CI: cmd dropped - length mismatch, 769 (hdr) / 768 (packet)",
+          "EVS Port1 1980-012-14:03:21.20246 66/1/CI_LAB 10: CI_LAB: Ingest failed, status=-939524094"
+        ],
+        "noop_event_count": 2,
+        "truncation_event_count": 1
+      },
+      "executed_at_utc": "2026-12-30T00:16:22.456203+00:00",
+      "exit_code": 0,
+      "predicate": true,
+      "result": {
+        "checks": {
+          "core_reported_operational": true,
+          "normal_and_retained_prefix_noop_events": true,
+          "truncation_event_observed": true
+        },
+        "error": null,
+        "evidence": {
+          "matched_lines": [
+            "1980-012-14:03:20.60337 CFE_ES_Main: CFE_ES_Main entering OPERATIONAL state",
+            "EVS Port1 1980-012-14:03:21.05281 66/1/CI_LAB 5: CI: NOOP command. Version 7.0.0.0",
+            "EVS Port1 1980-012-14:03:21.55207 66/1/CI_LAB 5: CI: NOOP command. Version 7.0.0.0",
+            "EVS Port1 1980-012-14:03:21.20245 66/1/CI_LAB 8: CI: cmd dropped - length mismatch, 769 (hdr) / 768 (packet)",
+            "EVS Port1 1980-012-14:03:21.20246 66/1/CI_LAB 10: CI_LAB: Ingest failed, status=-939524094"
+          ],
+          "noop_event_count": 2,
+          "truncation_event_count": 1
+        },
+        "frames": {
+          "normal_noop": {
+            "ccsds_declared_length": 8,
+            "prefix_hex": "1884c00100010000",
+            "sha256": "9ce94f3c1f516638de2eb382fcbaeb1dbc63b152524beeae6b69878d4bfb6918",
+            "udp_length": 8
+          },
+          "oversized_declared_769": {
+            "ccsds_declared_length": 769,
+            "prefix_hex": "1884c00302fa0000",
+            "sha256": "61c518901e283d43ff42d7bada493425d9383118a510b7e2567508016d84b5e3",
+            "udp_length": 769
+          },
+          "oversized_noop_prefix": {
+            "ccsds_declared_length": 8,
+            "prefix_hex": "1884c00200010000",
+            "sha256": "48f52fdcaf1506e94950c1fda3dfa35f9ffda8eb05deea1b558e56348f458887",
+            "udp_length": 769
+          }
+        },
+        "predicate": true,
+        "reproduction": {
+          "poc_sha256": "8f0c57365937af7b84e4ecb8863163ee9bf0465d0006ade4554bfdae2d9b65c6",
+          "target": "upstream nasa/cFS v7.0.0, native pc-linux build",
+          "udp_endpoint": "127.0.0.1:1234"
+        }
+      },
+      "result_sha256": "b8f4d8546aa9dd6362befcb0cc94fadb8edff0cf2a044c06a0f1334f32dc563c",
+      "run": 2
+    },
+    {
+      "captured_output_sha256": "fc996e0a62578ab89a0648569a73ef68a5262c0e3829075c16d34aba25f3bd77",
+      "duration_seconds": 3.513,
+      "evidence": {
+        "matched_lines": [
+          "1980-012-14:03:20.60261 CFE_ES_Main: CFE_ES_Main entering OPERATIONAL state",
+          "EVS Port1 1980-012-14:03:21.05232 66/1/CI_LAB 5: CI: NOOP command. Version 7.0.0.0",
+          "EVS Port1 1980-012-14:03:21.55162 66/1/CI_LAB 5: CI: NOOP command. Version 7.0.0.0",
+          "EVS Port1 1980-012-14:03:21.20179 66/1/CI_LAB 8: CI: cmd dropped - length mismatch, 769 (hdr) / 768 (packet)",
+          "EVS Port1 1980-012-14:03:21.20181 66/1/CI_LAB 10: CI_LAB: Ingest failed, status=-939524094"
+        ],
+        "noop_event_count": 2,
+        "truncation_event_count": 1
+      },
+      "executed_at_utc": "2026-12-30T00:16:25.972784+00:00",
+      "exit_code": 0,
+      "predicate": true,
+      "result": {
+        "checks": {
+          "core_reported_operational": true,
+          "normal_and_retained_prefix_noop_events": true,
+          "truncation_event_observed": true
+        },
+        "error": null,
+        "evidence": {
+          "matched_lines": [
+            "1980-012-14:03:20.60261 CFE_ES_Main: CFE_ES_Main entering OPERATIONAL state",
+            "EVS Port1 1980-012-14:03:21.05232 66/1/CI_LAB 5: CI: NOOP command. Version 7.0.0.0",
+            "EVS Port1 1980-012-14:03:21.55162 66/1/CI_LAB 5: CI: NOOP command. Version 7.0.0.0",
+            "EVS Port1 1980-012-14:03:21.20179 66/1/CI_LAB 8: CI: cmd dropped - length mismatch, 769 (hdr) / 768 (packet)",
+            "EVS Port1 1980-012-14:03:21.20181 66/1/CI_LAB 10: CI_LAB: Ingest failed, status=-939524094"
+          ],
+          "noop_event_count": 2,
+          "truncation_event_count": 1
+        },
+        "frames": {
+          "normal_noop": {
+            "ccsds_declared_length": 8,
+            "prefix_hex": "1884c00100010000",
+            "sha256": "9ce94f3c1f516638de2eb382fcbaeb1dbc63b152524beeae6b69878d4bfb6918",
+            "udp_length": 8
+          },
+          "oversized_declared_769": {
+            "ccsds_declared_length": 769,
+            "prefix_hex": "1884c00302fa0000",
+            "sha256": "61c518901e283d43ff42d7bada493425d9383118a510b7e2567508016d84b5e3",
+            "udp_length": 769
+          },
+          "oversized_noop_prefix": {
+            "ccsds_declared_length": 8,
+            "prefix_hex": "1884c00200010000",
+            "sha256": "48f52fdcaf1506e94950c1fda3dfa35f9ffda8eb05deea1b558e56348f458887",
+            "udp_length": 769
+          }
+        },
+        "predicate": true,
+        "reproduction": {
+          "poc_sha256": "8f0c57365937af7b84e4ecb8863163ee9bf0465d0006ade4554bfdae2d9b65c6",
+          "target": "upstream nasa/cFS v7.0.0, native pc-linux build",
+          "udp_endpoint": "127.0.0.1:1234"
+        }
+      },
+      "result_sha256": "6101e03ff072816bb8f6bd081d98588aaa8ec67066b725344f455630e7f1c982",
+      "run": 3
+    },
+    {
+      "captured_output_sha256": "1fd51dcf1b6a65a8cbc3d8fa3dffb4a53b821f1af0d78f262363f82bff0b5fbd",
+      "duration_seconds": 3.516,
+      "evidence": {
+        "matched_lines": [
+          "1980-012-14:03:20.60245 CFE_ES_Main: CFE_ES_Main entering OPERATIONAL state",
+          "EVS Port1 1980-012-14:03:21.05215 66/1/CI_LAB 5: CI: NOOP command. Version 7.0.0.0",
+          "EVS Port1 1980-012-14:03:21.55122 66/1/CI_LAB 5: CI: NOOP command. Version 7.0.0.0",
+          "EVS Port1 1980-012-14:03:21.20137 66/1/CI_LAB 8: CI: cmd dropped - length mismatch, 769 (hdr) / 768 (packet)",
+          "EVS Port1 1980-012-14:03:21.20140 66/1/CI_LAB 10: CI_LAB: Ingest failed, status=-939524094"
+        ],
+        "noop_event_count": 2,
+        "truncation_event_count": 1
+      },
+      "executed_at_utc": "2026-12-30T00:16:29.486372+00:00",
+      "exit_code": 0,
+      "predicate": true,
+      "result": {
+        "checks": {
+          "core_reported_operational": true,
+          "normal_and_retained_prefix_noop_events": true,
+          "truncation_event_observed": true
+        },
+        "error": null,
+        "evidence": {
+          "matched_lines": [
+            "1980-012-14:03:20.60245 CFE_ES_Main: CFE_ES_Main entering OPERATIONAL state",
+            "EVS Port1 1980-012-14:03:21.05215 66/1/CI_LAB 5: CI: NOOP command. Version 7.0.0.0",
+            "EVS Port1 1980-012-14:03:21.55122 66/1/CI_LAB 5: CI: NOOP command. Version 7.0.0.0",
+            "EVS Port1 1980-012-14:03:21.20137 66/1/CI_LAB 8: CI: cmd dropped - length mismatch, 769 (hdr) / 768 (packet)",
+            "EVS Port1 1980-012-14:03:21.20140 66/1/CI_LAB 10: CI_LAB: Ingest failed, status=-939524094"
+          ],
+          "noop_event_count": 2,
+          "truncation_event_count": 1
+        },
+        "frames": {
+          "normal_noop": {
+            "ccsds_declared_length": 8,
+            "prefix_hex": "1884c00100010000",
+            "sha256": "9ce94f3c1f516638de2eb382fcbaeb1dbc63b152524beeae6b69878d4bfb6918",
+            "udp_length": 8
+          },
+          "oversized_declared_769": {
+            "ccsds_declared_length": 769,
+            "prefix_hex": "1884c00302fa0000",
+            "sha256": "61c518901e283d43ff42d7bada493425d9383118a510b7e2567508016d84b5e3",
+            "udp_length": 769
+          },
+          "oversized_noop_prefix": {
+            "ccsds_declared_length": 8,
+            "prefix_hex": "1884c00200010000",
+            "sha256": "48f52fdcaf1506e94950c1fda3dfa35f9ffda8eb05deea1b558e56348f458887",
+            "udp_length": 769
+          }
+        },
+        "predicate": true,
+        "reproduction": {
+          "poc_sha256": "8f0c57365937af7b84e4ecb8863163ee9bf0465d0006ade4554bfdae2d9b65c6",
+          "target": "upstream nasa/cFS v7.0.0, native pc-linux build",
+          "udp_endpoint": "127.0.0.1:1234"
+        }
+      },
+      "result_sha256": "5c80aa8c22af8f5c9c5d017a30a35b300deddd47473f148cbafb4b38d55d76ed",
+      "run": 4
+    },
+    {
+      "captured_output_sha256": "4d08d556971f5c1b2ca7cb7f0612e7638bd7870eae7cdd65988b1aeca0db75b5",
+      "duration_seconds": 3.42,
+      "evidence": {
+        "matched_lines": [
+          "1980-012-14:03:20.55312 CFE_ES_Main: CFE_ES_Main entering OPERATIONAL state",
+          "EVS Port1 1980-012-14:03:21.00279 66/1/CI_LAB 5: CI: NOOP command. Version 7.0.0.0",
+          "EVS Port1 1980-012-14:03:21.50212 66/1/CI_LAB 5: CI: NOOP command. Version 7.0.0.0",
+          "EVS Port1 1980-012-14:03:21.15234 66/1/CI_LAB 8: CI: cmd dropped - length mismatch, 769 (hdr) / 768 (packet)",
+          "EVS Port1 1980-012-14:03:21.15235 66/1/CI_LAB 10: CI_LAB: Ingest failed, status=-939524094"
+        ],
+        "noop_event_count": 2,
+        "truncation_event_count": 1
+      },
+      "executed_at_utc": "2026-12-30T00:16:33.002728+00:00",
+      "exit_code": 0,
+      "predicate": true,
+      "result": {
+        "checks": {
+          "core_reported_operational": true,
+          "normal_and_retained_prefix_noop_events": true,
+          "truncation_event_observed": true
+        },
+        "error": null,
+        "evidence": {
+          "matched_lines": [
+            "1980-012-14:03:20.55312 CFE_ES_Main: CFE_ES_Main entering OPERATIONAL state",
+            "EVS Port1 1980-012-14:03:21.00279 66/1/CI_LAB 5: CI: NOOP command. Version 7.0.0.0",
+            "EVS Port1 1980-012-14:03:21.50212 66/1/CI_LAB 5: CI: NOOP command. Version 7.0.0.0",
+            "EVS Port1 1980-012-14:03:21.15234 66/1/CI_LAB 8: CI: cmd dropped - length mismatch, 769 (hdr) / 768 (packet)",
+            "EVS Port1 1980-012-14:03:21.15235 66/1/CI_LAB 10: CI_LAB: Ingest failed, status=-939524094"
+          ],
+          "noop_event_count": 2,
+          "truncation_event_count": 1
+        },
+        "frames": {
+          "normal_noop": {
+            "ccsds_declared_length": 8,
+            "prefix_hex": "1884c00100010000",
+            "sha256": "9ce94f3c1f516638de2eb382fcbaeb1dbc63b152524beeae6b69878d4bfb6918",
+            "udp_length": 8
+          },
+          "oversized_declared_769": {
+            "ccsds_declared_length": 769,
+            "prefix_hex": "1884c00302fa0000",
+            "sha256": "61c518901e283d43ff42d7bada493425d9383118a510b7e2567508016d84b5e3",
+            "udp_length": 769
+          },
+          "oversized_noop_prefix": {
+            "ccsds_declared_length": 8,
+            "prefix_hex": "1884c00200010000",
+            "sha256": "48f52fdcaf1506e94950c1fda3dfa35f9ffda8eb05deea1b558e56348f458887",
+            "udp_length": 769
+          }
+        },
+        "predicate": true,
+        "reproduction": {
+          "poc_sha256": "8f0c57365937af7b84e4ecb8863163ee9bf0465d0006ade4554bfdae2d9b65c6",
+          "target": "upstream nasa/cFS v7.0.0, native pc-linux build",
+          "udp_endpoint": "127.0.0.1:1234"
+        }
+      },
+      "result_sha256": "7fe8d2459f2dc2d2f6adf3d188865fb65a7e399ca1ff0ca5038e2ba43cd145e2",
+      "run": 5
+    }
+  ],
+  "target": "upstream nasa/cFS v7.0.0, native pc-linux build",
+  "total_runs": 5
+}

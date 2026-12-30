@@ -1,36 +1,71 @@
 {
-  "hypothesis_id": "command_ingress-passthrough-truncated-datagram",
-  "kind": "script",
-  "entrypoint": "poc.py",
-  "run_command": "python3 poc/poc.py",
-  "build_command": null,
-  "toolchain_image": null,
-  "compile_flags": [],
-  "binary_sha256": null,
-  "files": [
-    {
-      "path": "README.md",
-      "sha256": "b331f0a6a030a0bfd28fa0291a1a7448c697955082a5212f13b52d4759d7415c"
+  "files": {
+    "Dockerfile": {
+      "sha256": "04080436d818d04ffab7899f51317e566a26452827132ecaea33b33b6bf24175",
+      "size": 553
     },
-    {
-      "path": "frames.json",
-      "sha256": "493c04bbe6400008f9b9dfb3d7f73a836f10c3e3d80f5c69cb89bfb576a5123f"
+    "README.md": {
+      "sha256": "773f76bb80989a465f309ffa470a2458430226f20b68941671e2c8e5ba1008e7",
+      "size": 340
     },
-    {
-      "path": "observer.gdb",
-      "sha256": "70517fd40fbd367589583278f3e4d11dc4a3535a2efe4cf283a20fdbf8f66905"
+    "build_target.sh": {
+      "sha256": "5cd9d4454f7fc981e2b75d94163e72b5b4d8ee158dfe35a5fe2c554287314f34",
+      "size": 3426
     },
-    {
-      "path": "poc.py",
-      "sha256": "fce2e7da3278d55851d327227644df966ba10f64514b60253b0511d424640b06"
+    "captured_output.txt": {
+      "sha256": "e58deb3ef16e80def75b3dbbe7c9da43b1c12f7d472692f0873119fe5c0dcc15",
+      "size": 7751
     },
-    {
-      "path": "predicate.json",
-      "sha256": "f6d4d0d994c06b867790da2465c392c385bca45d39d1df1169b636ec8ee2dfe0"
+    "control_hex.txt": {
+      "sha256": "636df0aaa59539564d1777ccf442a564efebb90f83f0a7ea28903342973d65e0",
+      "size": 35
     },
-    {
-      "path": "target.json",
-      "sha256": "b38dceec84afa9db219e542847d3ea1b19dda5f0ca9e130793b923ffb0b0a3f3"
+    "docker_captured_output.txt": {
+      "sha256": "17379fe717cef79c5f1008ce2a68f3f74077c82bbf2a1f489c514f7a7e01adbd",
+      "size": 9513
+    },
+    "docker_verification.json": {
+      "sha256": "ddc23e1366dccea8f5dee59e0dd39a16fbb0424063785c6db80c6bca6cdd3718",
+      "size": 793
+    },
+    "poc/README.md": {
+      "sha256": "67e24cac338b20690be03e37c2e10b2b3a23c08ca89be01cf43be07e091739ff",
+      "size": 1940
+    },
+    "poc/frames.json": {
+      "sha256": "7890a2a9ebf6552ababcb71ffbc2eb7b108d99ac347969bec96946dacea00d5d",
+      "size": 3881
+    },
+    "poc/poc.py": {
+      "sha256": "8f0c57365937af7b84e4ecb8863163ee9bf0465d0006ade4554bfdae2d9b65c6",
+      "size": 8363
+    },
+    "poc/predicate.json": {
+      "sha256": "3da8a4d2eab003aa6de78d2f87149d4feaa773d4425d7fc290656fb6a91cf29e",
+      "size": 611
+    },
+    "poc/target.json": {
+      "sha256": "cfcd2e70eabed8f9c81e2ec842a326832e29f24f272a447a41b7d11fbc6f97e7",
+      "size": 1354
+    },
+    "poc_record.json": {
+      "sha256": "9aed16569bfad67ffc0645b56583f9ca2e93f39dd6c6267b8d65444565342dbd",
+      "size": 2105
+    },
+    "replay_records.json": {
+      "sha256": "4b0ebaf9f8dcfd5073c538a5728bf4b01bfff7ecf835b2b9993a89e19e49ca68",
+      "size": 14880
+    },
+    "run.sh": {
+      "sha256": "7d912e3cf0db3ea99b8aeb7d377245068e1041f4289f682e1cb4b6cbe39b0827",
+      "size": 768
+    },
+    "trigger_hex.txt": {
+      "sha256": "af98caba444dbf30bacff0491d3387460a8a047e8dfcf8b2998076c3d7544f4a",
+      "size": 3140
     }
-  ]
+  },
+  "note": "SHA-256 and byte size for every file in this package except the manifest itself.",
+  "package": "P001",
+  "schema": 1
 }

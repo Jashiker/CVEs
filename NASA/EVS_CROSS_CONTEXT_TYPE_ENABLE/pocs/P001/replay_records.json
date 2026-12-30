@@ -1,26 +1,398 @@
-[
-  {
-    "elapsed_seconds": 34.381,
-    "evidence": "hunters/0020/evidence/poc_runs/20261225T215157Z-c0bd0f53",
-    "exit_code": 0,
-    "match": true,
-    "poc_id": "P001",
-    "stage": "predicate"
-  },
-  {
-    "elapsed_seconds": 38.749,
-    "evidence": "verifiers/0020/evidence/poc_runs/20261225T215303Z-dd900116",
-    "exit_code": 0,
-    "match": true,
-    "poc_id": "P001",
-    "stage": "predicate"
-  },
-  {
-    "evidence": "public CVEs package replay",
-    "exit_code": 0,
-    "match": true,
-    "poc_id": "P001",
-    "raw": "predicate=true; normal_enabled_count=2; injected_event4_count=2; CONTROL_ENABLED/INJECT_ENABLED/INJECT_DISABLED",
-    "stage": "predicate"
-  }
-]
+{
+  "passed_runs": 5,
+  "poc_id": "P001",
+  "runs": [
+    {
+      "captured_output_sha256": "7de2c1a790949999098692ebd8b65ac3ff6bd7bcae6020efea77b240ebd2f439",
+      "duration_seconds": 4.774,
+      "evidence": {
+        "cfe_tbl_completion_event_count": 0,
+        "cfe_tbl_debug_control_event_count": 2,
+        "registry_dump": {
+          "contains_expected_tables": true,
+          "exists": true,
+          "path": "/cf/regdump.bin",
+          "sha256": "1e40efbc389d8eb35dfef1c70e4785158934771cf672a510bb9ccd31940da6c4",
+          "size": 568
+        }
+      },
+      "executed_at_utc": "2026-12-30T00:16:41.197084+00:00",
+      "exit_code": 0,
+      "predicate": true,
+      "result": {
+        "checks": {
+          "attributed_completion_event_is_suppressed": true,
+          "cfe_tbl_debug_control_after_dump": true,
+          "cfe_tbl_debug_control_before_dump": true,
+          "registry_dump_completed": true,
+          "registry_dump_contains_real_tables": true
+        },
+        "error": null,
+        "evidence": {
+          "cfe_tbl_completion_event_count": 0,
+          "cfe_tbl_debug_control_event_count": 2,
+          "matched_lines": [
+            "1980-012-14:03:20.60239 CFE_ES_Main: CFE_ES_Main entering OPERATIONAL state",
+            "EVS Port1 1980-012-14:03:21.05210 66/1/CFE_TBL 18: Table Registry entry for 'SCH_LAB.Schedule' will be telemetered",
+            "EVS Port1 1980-012-14:03:22.19970 66/1/CFE_TBL 18: Table Registry entry for 'SCH_LAB.Schedule' will be telemetered"
+          ],
+          "registry_dump": {
+            "contains_expected_tables": true,
+            "exists": true,
+            "path": "/cf/regdump.bin",
+            "sha256": "1e40efbc389d8eb35dfef1c70e4785158934771cf672a510bb9ccd31940da6c4",
+            "size": 568
+          }
+        },
+        "frames": {
+          "dump_registry_trigger": {
+            "ccsds_declared_length": 72,
+            "hex": "1804c003004106002f63662f72656764756d702e62696e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "sha256": "581eaf3f514595ffe9589b969124668dc07b1db28d325a2da4015d2b9bf035ac",
+            "udp_length": 72
+          },
+          "enable_cfe_tbl_debug": {
+            "ccsds_declared_length": 30,
+            "hex": "1801c001001705004346455f54424c000000000000000000000000000100",
+            "sha256": "75519f0a023db06d056bd4f1b336793cc4ba39fded4fab3e790887d548fd3b7d",
+            "udp_length": 30
+          },
+          "send_registry_control_after": {
+            "ccsds_declared_length": 48,
+            "hex": "1804c004002907005343485f4c41422e5363686564756c65000000000000000000000000000000000000000000000000",
+            "sha256": "f2072717297da8e1602576372612c356a5fb18dd862da5536aafeb15e163c345",
+            "udp_length": 48
+          },
+          "send_registry_control_before": {
+            "ccsds_declared_length": 48,
+            "hex": "1804c002002907005343485f4c41422e5363686564756c65000000000000000000000000000000000000000000000000",
+            "sha256": "191506fd0c4962ac267a66fdcf8f2fca836b9b05561b509fd8e77ef056d09cd6",
+            "udp_length": 48
+          }
+        },
+        "predicate": true,
+        "reproduction": {
+          "poc_sha256": "8a4b242aeb26ecdb890047c350425b1765f0c4df9f9ce581e0bc1a98c90950bd",
+          "target": "upstream nasa/cFS v7.0.0, native pc-linux build",
+          "udp_endpoint": "127.0.0.1:1234"
+        }
+      },
+      "result_sha256": "e461d58cb2c0357b82f0dff6cae6c51b1c4769537afd22faa5fd95cbee49fcb1",
+      "run": 1
+    },
+    {
+      "captured_output_sha256": "8e1b60120bdd3abde7b2275ad1c11354c3e2ecff81854f38ae59dc008af6e34b",
+      "duration_seconds": 4.766,
+      "evidence": {
+        "cfe_tbl_completion_event_count": 0,
+        "cfe_tbl_debug_control_event_count": 2,
+        "registry_dump": {
+          "contains_expected_tables": true,
+          "exists": true,
+          "path": "/cf/regdump.bin",
+          "sha256": "c033b036fbccbf1c51b9832adba279fe0c4230340c2be0a99d812a9b3093d23b",
+          "size": 568
+        }
+      },
+      "executed_at_utc": "2026-12-30T00:16:45.971729+00:00",
+      "exit_code": 0,
+      "predicate": true,
+      "result": {
+        "checks": {
+          "attributed_completion_event_is_suppressed": true,
+          "cfe_tbl_debug_control_after_dump": true,
+          "cfe_tbl_debug_control_before_dump": true,
+          "registry_dump_completed": true,
+          "registry_dump_contains_real_tables": true
+        },
+        "error": null,
+        "evidence": {
+          "cfe_tbl_completion_event_count": 0,
+          "cfe_tbl_debug_control_event_count": 2,
+          "matched_lines": [
+            "1980-012-14:03:20.60363 CFE_ES_Main: CFE_ES_Main entering OPERATIONAL state",
+            "EVS Port1 1980-012-14:03:21.05332 66/1/CFE_TBL 18: Table Registry entry for 'SCH_LAB.Schedule' will be telemetered",
+            "EVS Port1 1980-012-14:03:22.20068 66/1/CFE_TBL 18: Table Registry entry for 'SCH_LAB.Schedule' will be telemetered"
+          ],
+          "registry_dump": {
+            "contains_expected_tables": true,
+            "exists": true,
+            "path": "/cf/regdump.bin",
+            "sha256": "c033b036fbccbf1c51b9832adba279fe0c4230340c2be0a99d812a9b3093d23b",
+            "size": 568
+          }
+        },
+        "frames": {
+          "dump_registry_trigger": {
+            "ccsds_declared_length": 72,
+            "hex": "1804c003004106002f63662f72656764756d702e62696e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "sha256": "581eaf3f514595ffe9589b969124668dc07b1db28d325a2da4015d2b9bf035ac",
+            "udp_length": 72
+          },
+          "enable_cfe_tbl_debug": {
+            "ccsds_declared_length": 30,
+            "hex": "1801c001001705004346455f54424c000000000000000000000000000100",
+            "sha256": "75519f0a023db06d056bd4f1b336793cc4ba39fded4fab3e790887d548fd3b7d",
+            "udp_length": 30
+          },
+          "send_registry_control_after": {
+            "ccsds_declared_length": 48,
+            "hex": "1804c004002907005343485f4c41422e5363686564756c65000000000000000000000000000000000000000000000000",
+            "sha256": "f2072717297da8e1602576372612c356a5fb18dd862da5536aafeb15e163c345",
+            "udp_length": 48
+          },
+          "send_registry_control_before": {
+            "ccsds_declared_length": 48,
+            "hex": "1804c002002907005343485f4c41422e5363686564756c65000000000000000000000000000000000000000000000000",
+            "sha256": "191506fd0c4962ac267a66fdcf8f2fca836b9b05561b509fd8e77ef056d09cd6",
+            "udp_length": 48
+          }
+        },
+        "predicate": true,
+        "reproduction": {
+          "poc_sha256": "8a4b242aeb26ecdb890047c350425b1765f0c4df9f9ce581e0bc1a98c90950bd",
+          "target": "upstream nasa/cFS v7.0.0, native pc-linux build",
+          "udp_endpoint": "127.0.0.1:1234"
+        }
+      },
+      "result_sha256": "c40c7f8560b81376c8cc299b1e8ee1de43bd78264a1fb643786f19fab99b4857",
+      "run": 2
+    },
+    {
+      "captured_output_sha256": "faa5e57fc7edb49a04fea5a013a8252d8045ce827fc79eba0489b328738f3966",
+      "duration_seconds": 4.763,
+      "evidence": {
+        "cfe_tbl_completion_event_count": 0,
+        "cfe_tbl_debug_control_event_count": 2,
+        "registry_dump": {
+          "contains_expected_tables": true,
+          "exists": true,
+          "path": "/cf/regdump.bin",
+          "sha256": "da329d966ce7dd24c5ab63553e0c41518626368938d3a8228f03567fc9977470",
+          "size": 568
+        }
+      },
+      "executed_at_utc": "2026-12-30T00:16:50.737982+00:00",
+      "exit_code": 0,
+      "predicate": true,
+      "result": {
+        "checks": {
+          "attributed_completion_event_is_suppressed": true,
+          "cfe_tbl_debug_control_after_dump": true,
+          "cfe_tbl_debug_control_before_dump": true,
+          "registry_dump_completed": true,
+          "registry_dump_contains_real_tables": true
+        },
+        "error": null,
+        "evidence": {
+          "cfe_tbl_completion_event_count": 0,
+          "cfe_tbl_debug_control_event_count": 2,
+          "matched_lines": [
+            "1980-012-14:03:20.60213 CFE_ES_Main: CFE_ES_Main entering OPERATIONAL state",
+            "EVS Port1 1980-012-14:03:21.05206 66/1/CFE_TBL 18: Table Registry entry for 'SCH_LAB.Schedule' will be telemetered",
+            "EVS Port1 1980-012-14:03:22.19929 66/1/CFE_TBL 18: Table Registry entry for 'SCH_LAB.Schedule' will be telemetered"
+          ],
+          "registry_dump": {
+            "contains_expected_tables": true,
+            "exists": true,
+            "path": "/cf/regdump.bin",
+            "sha256": "da329d966ce7dd24c5ab63553e0c41518626368938d3a8228f03567fc9977470",
+            "size": 568
+          }
+        },
+        "frames": {
+          "dump_registry_trigger": {
+            "ccsds_declared_length": 72,
+            "hex": "1804c003004106002f63662f72656764756d702e62696e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "sha256": "581eaf3f514595ffe9589b969124668dc07b1db28d325a2da4015d2b9bf035ac",
+            "udp_length": 72
+          },
+          "enable_cfe_tbl_debug": {
+            "ccsds_declared_length": 30,
+            "hex": "1801c001001705004346455f54424c000000000000000000000000000100",
+            "sha256": "75519f0a023db06d056bd4f1b336793cc4ba39fded4fab3e790887d548fd3b7d",
+            "udp_length": 30
+          },
+          "send_registry_control_after": {
+            "ccsds_declared_length": 48,
+            "hex": "1804c004002907005343485f4c41422e5363686564756c65000000000000000000000000000000000000000000000000",
+            "sha256": "f2072717297da8e1602576372612c356a5fb18dd862da5536aafeb15e163c345",
+            "udp_length": 48
+          },
+          "send_registry_control_before": {
+            "ccsds_declared_length": 48,
+            "hex": "1804c002002907005343485f4c41422e5363686564756c65000000000000000000000000000000000000000000000000",
+            "sha256": "191506fd0c4962ac267a66fdcf8f2fca836b9b05561b509fd8e77ef056d09cd6",
+            "udp_length": 48
+          }
+        },
+        "predicate": true,
+        "reproduction": {
+          "poc_sha256": "8a4b242aeb26ecdb890047c350425b1765f0c4df9f9ce581e0bc1a98c90950bd",
+          "target": "upstream nasa/cFS v7.0.0, native pc-linux build",
+          "udp_endpoint": "127.0.0.1:1234"
+        }
+      },
+      "result_sha256": "bacb1cc9a7ed9b675d68741a974fdc52747b4f0d9a82460018b33423be8e237a",
+      "run": 3
+    },
+    {
+      "captured_output_sha256": "1918298d65e59ee82f1a11c377612302005a826862f2a8297928edd862bf47b0",
+      "duration_seconds": 4.765,
+      "evidence": {
+        "cfe_tbl_completion_event_count": 0,
+        "cfe_tbl_debug_control_event_count": 2,
+        "registry_dump": {
+          "contains_expected_tables": true,
+          "exists": true,
+          "path": "/cf/regdump.bin",
+          "sha256": "721bba7455b3c08184470376b1ed7b291973bbf95244849c17853b1339ffda4c",
+          "size": 568
+        }
+      },
+      "executed_at_utc": "2026-12-30T00:16:55.501619+00:00",
+      "exit_code": 0,
+      "predicate": true,
+      "result": {
+        "checks": {
+          "attributed_completion_event_is_suppressed": true,
+          "cfe_tbl_debug_control_after_dump": true,
+          "cfe_tbl_debug_control_before_dump": true,
+          "registry_dump_completed": true,
+          "registry_dump_contains_real_tables": true
+        },
+        "error": null,
+        "evidence": {
+          "cfe_tbl_completion_event_count": 0,
+          "cfe_tbl_debug_control_event_count": 2,
+          "matched_lines": [
+            "1980-012-14:03:20.60292 CFE_ES_Main: CFE_ES_Main entering OPERATIONAL state",
+            "EVS Port1 1980-012-14:03:21.05288 66/1/CFE_TBL 18: Table Registry entry for 'SCH_LAB.Schedule' will be telemetered",
+            "EVS Port1 1980-012-14:03:22.20053 66/1/CFE_TBL 18: Table Registry entry for 'SCH_LAB.Schedule' will be telemetered"
+          ],
+          "registry_dump": {
+            "contains_expected_tables": true,
+            "exists": true,
+            "path": "/cf/regdump.bin",
+            "sha256": "721bba7455b3c08184470376b1ed7b291973bbf95244849c17853b1339ffda4c",
+            "size": 568
+          }
+        },
+        "frames": {
+          "dump_registry_trigger": {
+            "ccsds_declared_length": 72,
+            "hex": "1804c003004106002f63662f72656764756d702e62696e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "sha256": "581eaf3f514595ffe9589b969124668dc07b1db28d325a2da4015d2b9bf035ac",
+            "udp_length": 72
+          },
+          "enable_cfe_tbl_debug": {
+            "ccsds_declared_length": 30,
+            "hex": "1801c001001705004346455f54424c000000000000000000000000000100",
+            "sha256": "75519f0a023db06d056bd4f1b336793cc4ba39fded4fab3e790887d548fd3b7d",
+            "udp_length": 30
+          },
+          "send_registry_control_after": {
+            "ccsds_declared_length": 48,
+            "hex": "1804c004002907005343485f4c41422e5363686564756c65000000000000000000000000000000000000000000000000",
+            "sha256": "f2072717297da8e1602576372612c356a5fb18dd862da5536aafeb15e163c345",
+            "udp_length": 48
+          },
+          "send_registry_control_before": {
+            "ccsds_declared_length": 48,
+            "hex": "1804c002002907005343485f4c41422e5363686564756c65000000000000000000000000000000000000000000000000",
+            "sha256": "191506fd0c4962ac267a66fdcf8f2fca836b9b05561b509fd8e77ef056d09cd6",
+            "udp_length": 48
+          }
+        },
+        "predicate": true,
+        "reproduction": {
+          "poc_sha256": "8a4b242aeb26ecdb890047c350425b1765f0c4df9f9ce581e0bc1a98c90950bd",
+          "target": "upstream nasa/cFS v7.0.0, native pc-linux build",
+          "udp_endpoint": "127.0.0.1:1234"
+        }
+      },
+      "result_sha256": "ea6c662b4d760de61ae0fd1b215d75ff8bd4652b98a26dec19fde0ce33043b92",
+      "run": 4
+    },
+    {
+      "captured_output_sha256": "0a0402022449b6919d2a901e70142bb0b27a2b989584aebdeb45515f375c80cd",
+      "duration_seconds": 4.767,
+      "evidence": {
+        "cfe_tbl_completion_event_count": 0,
+        "cfe_tbl_debug_control_event_count": 2,
+        "registry_dump": {
+          "contains_expected_tables": true,
+          "exists": true,
+          "path": "/cf/regdump.bin",
+          "sha256": "28dfce8a59260dc063872024c6b40154879b854d5d21878f697f7b396d9231da",
+          "size": 568
+        }
+      },
+      "executed_at_utc": "2026-12-30T00:17:00.266942+00:00",
+      "exit_code": 0,
+      "predicate": true,
+      "result": {
+        "checks": {
+          "attributed_completion_event_is_suppressed": true,
+          "cfe_tbl_debug_control_after_dump": true,
+          "cfe_tbl_debug_control_before_dump": true,
+          "registry_dump_completed": true,
+          "registry_dump_contains_real_tables": true
+        },
+        "error": null,
+        "evidence": {
+          "cfe_tbl_completion_event_count": 0,
+          "cfe_tbl_debug_control_event_count": 2,
+          "matched_lines": [
+            "1980-012-14:03:20.60354 CFE_ES_Main: CFE_ES_Main entering OPERATIONAL state",
+            "EVS Port1 1980-012-14:03:21.05329 66/1/CFE_TBL 18: Table Registry entry for 'SCH_LAB.Schedule' will be telemetered",
+            "EVS Port1 1980-012-14:03:22.20086 66/1/CFE_TBL 18: Table Registry entry for 'SCH_LAB.Schedule' will be telemetered"
+          ],
+          "registry_dump": {
+            "contains_expected_tables": true,
+            "exists": true,
+            "path": "/cf/regdump.bin",
+            "sha256": "28dfce8a59260dc063872024c6b40154879b854d5d21878f697f7b396d9231da",
+            "size": 568
+          }
+        },
+        "frames": {
+          "dump_registry_trigger": {
+            "ccsds_declared_length": 72,
+            "hex": "1804c003004106002f63662f72656764756d702e62696e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "sha256": "581eaf3f514595ffe9589b969124668dc07b1db28d325a2da4015d2b9bf035ac",
+            "udp_length": 72
+          },
+          "enable_cfe_tbl_debug": {
+            "ccsds_declared_length": 30,
+            "hex": "1801c001001705004346455f54424c000000000000000000000000000100",
+            "sha256": "75519f0a023db06d056bd4f1b336793cc4ba39fded4fab3e790887d548fd3b7d",
+            "udp_length": 30
+          },
+          "send_registry_control_after": {
+            "ccsds_declared_length": 48,
+            "hex": "1804c004002907005343485f4c41422e5363686564756c65000000000000000000000000000000000000000000000000",
+            "sha256": "f2072717297da8e1602576372612c356a5fb18dd862da5536aafeb15e163c345",
+            "udp_length": 48
+          },
+          "send_registry_control_before": {
+            "ccsds_declared_length": 48,
+            "hex": "1804c002002907005343485f4c41422e5363686564756c65000000000000000000000000000000000000000000000000",
+            "sha256": "191506fd0c4962ac267a66fdcf8f2fca836b9b05561b509fd8e77ef056d09cd6",
+            "udp_length": 48
+          }
+        },
+        "predicate": true,
+        "reproduction": {
+          "poc_sha256": "8a4b242aeb26ecdb890047c350425b1765f0c4df9f9ce581e0bc1a98c90950bd",
+          "target": "upstream nasa/cFS v7.0.0, native pc-linux build",
+          "udp_endpoint": "127.0.0.1:1234"
+        }
+      },
+      "result_sha256": "c9d41dfcec5eba5de7c242bb7154643ddcd8cbe01a2f45b8dcba2536998ebdab",
+      "run": 5
+    }
+  ],
+  "target": "upstream nasa/cFS v7.0.0, native pc-linux build",
+  "total_runs": 5
+}

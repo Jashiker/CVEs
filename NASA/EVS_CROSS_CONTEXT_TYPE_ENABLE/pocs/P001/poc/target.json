@@ -1,8 +1,42 @@
 {
-  "target_id": "cfs-7.0.0-core-qemu",
-  "source_sha256": "5e82adf8cfe0814cf0a56741ea9435ca0e2805e931bd8c0eb5af8ee1384248fd",
-  "binary_sha256": "abbc4bd528d7aab5f6146767a01647dc5fc64bdd893cec4ab5fd1ae26f40b927",
-  "build_command": "python3 /workspace/qemu_runtime.py start --manifest /workspace/qemu_assets/manifest.json --timeout 120",
-  "run_command": "python3 /workspace/qemu_runtime.py start --manifest /workspace/qemu_assets/manifest.json --timeout 120",
-  "cwd": "/workspace"
+  "build": {
+    "executable": "build-native/exe/cpu1/core-cpu1",
+    "gdb_required": false,
+    "platform": "pc-linux",
+    "private_assets": false,
+    "sample_mission": true,
+    "simulation": "native"
+  },
+  "product": "Core Flight System (cFS)",
+  "protocol": {
+    "cfe_evs_cmd_mid": "0x1801",
+    "cfe_tbl_cmd_mid": "0x1804",
+    "dump_registry_fc": 6,
+    "enable_app_event_type_fc": 5,
+    "event_type_debug_bitmask": "0x01",
+    "port": 1234,
+    "send_registry_fc": 7,
+    "target_app": "CFE_TBL",
+    "transport": "UDP"
+  },
+  "upstream": {
+    "bundle_commit": "b4ec679b2fd9d825610515ceb186cbfa80c60cfc",
+    "repository": "https://github.com/nasa/cFS",
+    "submodules": {
+      "apps/ci_lab": "21868fb7bc250497d4691580515e7dcf53d595b4",
+      "apps/sample_app": "068f75639c84788db396b1568a5cb65d13f792a3",
+      "apps/sch_lab": "c8396121e5ca6c76f7a1aba70b054e12af407cde",
+      "apps/to_lab": "e9893d43ef5b4ad303cbdf5bc1f095f5e4419f33",
+      "cfe": "215e2243735c2e2465fcf8629c29af5ba22d4d33",
+      "libs/sample_lib": "beb74d4233232ae0e81321947f2a74d9dfa287b8",
+      "osal": "24c864161a7ab2d6ffbd1e0bc2f75df5f1c43057",
+      "psp": "623fc3e5c6aa87ec468c643372b263193af1e4aa",
+      "tools/cFS-GroundSystem": "2e004a6fba134c586f240f2c787605a6488af327",
+      "tools/elf2cfetbl": "da72f6160d7a9da5d1895135d1ce3adf20b84ae4",
+      "tools/tblCRCTool": "5d56ef0709451f30a17c430f5cad6fb0e986a388"
+    },
+    "tag": "v7.0.0"
+  },
+  "vendor": "NASA",
+  "version": "7.0.0"
 }

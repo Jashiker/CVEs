@@ -1,20 +1,63 @@
 {
-  "binary_sha256": "abbc4bd528d7aab5f6146767a01647dc5fc64bdd893cec4ab5fd1ae26f40b927",
-  "campaign_id": "cfs-7.0.0-core-qemu-20261225T160002Z-07b97ae9",
-  "cwe": "CWE-20 / CWE-240",
+  "captured_output_sha256": "e58deb3ef16e80def75b3dbbe7c9da43b1c12f7d472692f0873119fe5c0dcc15",
+  "cwe": [
+    "CWE-20",
+    "CWE-240"
+  ],
+  "docker_captured_output_sha256": "17379fe717cef79c5f1008ce2a68f3f74077c82bbf2a1f489c514f7a7e01adbd",
+  "docker_verification_sha256": "ddc23e1366dccea8f5dee59e0dd39a16fbb0424063785c6db80c6bca6cdd3718",
   "finding": "NASA-CI-LAB-TRUNCATED-DATAGRAM",
-  "novelty": "No exact public issue or CVE found during GitHub/nasa-cFS and CVE/VulDB searches.",
+  "frames_sha256": "7890a2a9ebf6552ababcb71ffbc2eb7b108d99ac347969bec96946dacea00d5d",
+  "manifest_sha256": "8c551d0c63bc5ef885dd419ab0c978291200a108420047221a9d951cb994b3e4",
   "poc_id": "P001",
-  "poc_sha256": "abc1e1c9474854eb13366dbd2db4644a8dc007c190c536120d4977ec6e5d77c3",
+  "poc_record_sha256": "9aed16569bfad67ffc0645b56583f9ca2e93f39dd6c6267b8d65444565342dbd",
+  "poc_sha256": "8f0c57365937af7b84e4ecb8863163ee9bf0465d0006ade4554bfdae2d9b65c6",
   "product": "Core Flight System (cFS)",
-  "qemu_image": "cfs-qemu:7.0.0",
-  "severity": "medium",
-  "source": "apps/ci_lab/fsw/src/ci_lab_app.c",
-  "source_sha256": "5d338097403d38005d514cc1790c58ca4750d6c71262fe321219c323601ffbd6",
-  "target": "cfs-7.0.0-core-qemu",
+  "replay_records_sha256": "4b0ebaf9f8dcfd5073c538a5728bf4b01bfff7ecf835b2b9993a89e19e49ca68",
+  "severity": "low",
+  "source": [
+    {
+      "path": "apps/ci_lab/fsw/src/ci_lab_app.c",
+      "sha256": "5d338097403d38005d514cc1790c58ca4750d6c71262fe321219c323601ffbd6"
+    },
+    {
+      "path": "apps/ci_lab/fsw/src/ci_lab_passthru_decode.c",
+      "sha256": "97e5bf9442fae514d224402dd02281989bf79c89e0828511bb905a1e76f14a4d"
+    }
+  ],
+  "status": "DYNAMIC_BEHAVIOR_CONFIRMED",
+  "target": "upstream nasa/cFS v7.0.0 native pc-linux simulation",
   "title": "CI_LAB silently truncates oversized UDP datagrams and accepts the retained prefix",
-  "upstream_dev_commit": "83c80b5ac22e176d9574298a5733adfec8992cbe",
+  "upstream": {
+    "bundle_commit": "b4ec679b2fd9d825610515ceb186cbfa80c60cfc",
+    "repository": "https://github.com/nasa/cFS",
+    "submodules": {
+      "apps/ci_lab": "21868fb7bc250497d4691580515e7dcf53d595b4",
+      "apps/sample_app": "068f75639c84788db396b1568a5cb65d13f792a3",
+      "apps/sch_lab": "c8396121e5ca6c76f7a1aba70b054e12af407cde",
+      "apps/to_lab": "e9893d43ef5b4ad303cbdf5bc1f095f5e4419f33",
+      "cfe": "215e2243735c2e2465fcf8629c29af5ba22d4d33",
+      "libs/sample_lib": "beb74d4233232ae0e81321947f2a74d9dfa287b8",
+      "osal": "24c864161a7ab2d6ffbd1e0bc2f75df5f1c43057",
+      "psp": "623fc3e5c6aa87ec468c643372b263193af1e4aa",
+      "tools/cFS-GroundSystem": "2e004a6fba134c586f240f2c787605a6488af327",
+      "tools/elf2cfetbl": "da72f6160d7a9da5d1895135d1ce3adf20b84ae4",
+      "tools/tblCRCTool": "5d56ef0709451f30a17c430f5cad6fb0e986a388"
+    },
+    "tag": "v7.0.0"
+  },
   "vendor": "NASA",
-  "verification": "host-validated; 6/6 fresh Docker/QEMU replays triggered",
+  "verification": {
+    "docker_exit_code": 0,
+    "docker_image_built_and_run": true,
+    "docker_image_id": "sha256:7796fe6da1e9ef156c56ce05d224a1800c790fe9c2f3460bddaca1df052e7a2c",
+    "fresh_native_replays": 5,
+    "gdb_required": false,
+    "method": "black-box UDP replay against unmodified upstream nasa/cFS v7.0.0 native build",
+    "passed_native_replays": 5,
+    "private_assets_required": false,
+    "qemu_required": false,
+    "verified_at_utc": "2026-12-30T00:39:53.763957+00:00"
+  },
   "version": "7.0.0"
 }

@@ -1,0 +1,95 @@
+OS_BSP_Initialize():Maximum user msg queue depth = 10
+CFE_PSP: Default Reset SubType = 1
+CFE_PSP: Default CPU ID = 1
+CFE_PSP: Default Spacecraft ID = 66
+CFE_PSP: Default CPU Name: cpu1
+OS_Posix_GetSchedulerParams():202:Policy 1: available, min-max: 1-99
+OS_Posix_GetSchedulerParams():202:Policy 2: available, min-max: 1-99
+OS_Posix_TaskAPI_Impl_Init():388:Selected policy 2 for RT tasks, root task = 99
+CFE_PSP: initializing module 'soft_timebase' with ID 0110ff00
+CFE_PSP: Instantiated software timebase 'cFS-Master' running at 10000 usec
+CFE_PSP: initializing module 'timebase_posix_clock' with ID 0110ff01
+CFE_PSP: Using POSIX monotonic clock as CFE timebase
+CFE_PSP: initializing module 'eeprom_mmap_file' with ID 0110ff02
+CFE_PSP: Using MMAP simulated EEPROM implementation
+CFE_PSP: initializing module 'ram_notimpl' with ID 0110ff03
+CFE_PSP: Physical RAM access not implemented
+CFE_PSP: initializing module 'port_notimpl' with ID 0110ff04
+CFE_PSP: I/O Port access not implemented
+CFE_PSP: initializing module 'iodriver' with ID 0110ff05
+CFE_PSP: EEPROM Range (2) created: Start Address = 7FE043580000, Size = 00080000 Status = 0
+CFE_PSP: initializing module 'linux_sysmon' with ID 0110ff06
+CFE_PSP: initializing module 'endian_api' with ID 0110ff07
+CFE_PSP: Host CPU Endian=LITTLE
+CFE_PSP: Starting the cFE with a POWER ON reset.
+CFE_PSP: Clearing out CFE CDS Shared memory segment.
+CFE_PSP: Clearing out CFE Reset Shared memory segment.
+CFE_PSP: Clearing out CFE User Reserved Shared memory segment.
+1980-002-23:37:18.46683 CFE_ES_SetupResetVariables: POWER ON RESET due to Power Cycle (Power Cycle).
+1980-002-23:37:18.46686 CFE_ES_Main: CFE_ES_Main in EARLY_INIT state
+CFE_PSP: CFE_PSP_AttachExceptions called
+1980-002-23:37:18.46706 CFE_ES_Main: CFE_ES_Main entering CORE_STARTUP state
+1980-002-23:37:18.46706 CFE_ES_CreateObjects: Starting Object Creation calls.
+1980-002-23:37:18.46706 CFE_ES_CreateObjects: Calling CFE_Config_Init
+1980-002-23:37:18.46707 CFE_ES_CreateObjects: Calling CFE_ES_CDSEarlyInit
+1980-002-23:37:18.46713 CFE_ES_CreateObjects: Calling CFE_EVS_EarlyInit
+1980-002-23:37:18.46714 CFE_EVS_EarlyInit: Event Log cleared following power-on reset
+1980-002-23:37:18.46714 CFE_ES_CreateObjects: Calling CFE_SB_EarlyInit
+1980-002-23:37:18.46727 CFE_ES_CreateObjects: Calling CFE_TIME_EarlyInit
+1980-012-14:03:20.00000 CFE_ES_CreateObjects: Calling CFE_TBL_EarlyInit
+1980-012-14:03:20.00018 CFE_ES_CreateObjects: Calling CFE_FS_EarlyInit
+EVS Port1 1980-012-14:03:20.05056 66/1/CFE_EVS 1: cFE EVS Initialized: CFE_EVS v7.0.0+dev0 (Draco) v7.0.0 Official Release, EDS disabled
+1980-012-14:03:20.15088 CFE_SB_AppInit: Registered 4 events for filtering
+EVS Port1 1980-012-14:03:20.15092 66/1/CFE_SB 1: cFE SB Initialized: CFE_SB v7.0.0+dev0 (Draco) v7.0.0 Official Release, EDS disabled
+EVS Port1 1980-012-14:03:20.15093 66/1/CFE_SB 14: No subscribers for MsgId 0x808,sender CFE_SB
+EVS Port1 1980-012-14:03:20.25233 66/1/CFE_ES 1: cFE ES Initialized: CFE_ES v7.0.0+dev0 (Draco) v7.0.0 Official Release, EDS disabled
+EVS Port1 1980-012-14:03:20.25234 66/1/CFE_SB 14: No subscribers for MsgId 0x808,sender CFE_ES
+EVS Port1 1980-012-14:03:20.25234 66/1/CFE_ES 2: cFS Versions: cfe v7.0.0+dev0, osal v7.0.0+dev0, psp v7.0.0+dev0. cFE chksm 59908
+EVS Port1 1980-012-14:03:20.25236 66/1/CFE_SB 14: No subscribers for MsgId 0x808,sender CFE_ES
+EVS Port1 1980-012-14:03:20.25238 66/1/CFE_ES 91: Version Info: Mission SampleMission, version git:v7.0.0
+EVS Port1 1980-012-14:03:20.25238 66/1/CFE_SB 14: No subscribers for MsgId 0x808,sender CFE_ES
+EVS Port1 1980-012-14:03:20.25238 66/1/CFE_ES 91: Version Info: Module CORE_API, version git:215e224
+EVS Port1 1980-012-14:03:20.25238 66/1/CFE_ES 91: Version Info: Module ES, version git:215e224
+EVS Port1 1980-012-14:03:20.25238 66/1/CFE_ES 91: Version Info: Module EVS, version git:215e224
+EVS Port1 1980-012-14:03:20.25239 66/1/CFE_ES 91: Version Info: Module FS, version git:215e224
+EVS Port1 1980-012-14:03:20.25239 66/1/CFE_ES 91: Version Info: Module SB, version git:215e224
+EVS Port1 1980-012-14:03:20.25239 66/1/CFE_ES 91: Version Info: Module TBL, version git:215e224
+EVS Port1 1980-012-14:03:20.25239 66/1/CFE_ES 91: Version Info: Module TIME, version git:215e224
+EVS Port1 1980-012-14:03:20.25241 66/1/CFE_ES 91: Version Info: Module OSAL, version git:24c8641
+EVS Port1 1980-012-14:03:20.25241 66/1/CFE_ES 91: Version Info: Module PSP, version git:623fc3e
+EVS Port1 1980-012-14:03:20.25241 66/1/CFE_ES 91: Version Info: Module MSG, version git:215e224
+EVS Port1 1980-012-14:03:20.25241 66/1/CFE_ES 91: Version Info: Module SBR, version git:215e224
+EVS Port1 1980-012-14:03:20.25242 66/1/CFE_ES 91: Version Info: Module RESOURCEID, version git:215e224
+EVS Port1 1980-012-14:03:20.25242 66/1/CFE_ES 91: Version Info: Module CONFIG, version git:215e224
+EVS Port1 1980-012-14:03:20.25242 66/1/CFE_ES 92: Build 202612300814 by jashiker@cachyos-x8664, config sample
+EVS Port1 1980-012-14:03:20.35136 66/1/CFE_TIME 1: cFE TIME Initialized: CFE_TIME v7.0.0+dev0 (Draco) v7.0.0 Official Release, EDS disabled
+EVS Port1 1980-012-14:03:20.45164 66/1/CFE_TBL 1: cFE TBL Initialized: CFE_TBL v7.0.0+dev0 (Draco) v7.0.0 Official Release, EDS disabled
+1980-012-14:03:20.50170 CFE_ES_CreateObjects: Finished ES CreateObject table entries.
+1980-012-14:03:20.50171 CFE_ES_Main: CFE_ES_Main entering CORE_READY state
+1980-012-14:03:20.50174 CFE_ES_StartApplications: Opened ES App Startup file: /cf/cfe_es_startup.scr
+1980-012-14:03:20.50179 CFE_ES_ParseFileEntry: Loading shared library: /cf/cfe_assert.so
+1980-012-14:03:20.50188 [BEGIN] CFE FUNCTIONAL TEST
+1980-012-14:03:20.50189 [BEGIN] 01 CFE-STARTUP
+1980-012-14:03:20.50193 CFE_ES_ParseFileEntry: Loading shared library: /cf/sample_lib.so
+SAMPLE Lib Initialized.Sample Lib v7.0.0+dev0 (Draco) v7.0.0 Official Release, EDS disabled
+1980-012-14:03:20.50201 CFE_ES_ParseFileEntry: Loading file: /cf/sample_app.so, APP: SAMPLE_APP
+1980-012-14:03:20.50212 CFE_ES_ParseFileEntry: Loading file: /cf/ci_lab.so, APP: CI_LAB
+1980-012-14:03:20.50220 CFE_ES_ParseFileEntry: Loading file: /cf/to_lab.so, APP: TO_LAB
+1980-012-14:03:20.50227 CFE_ES_ParseFileEntry: Loading file: /cf/sch_lab.so, APP: SCH_LAB
+EVS Port1 1980-012-14:03:20.55221 66/1/SAMPLE_APP 1: Sample App Initialized.Sample App v7.0.0+dev0 (Draco) v7.0.0 Official Release, EDS disabled
+SCH Lab Initialized.SCH Lab v7.0.0+dev0 (Draco) v7.0.0 Official Release, EDS disabled
+EVS Port1 1980-012-14:03:20.55245 66/1/TO_LAB 1: TO Lab Initialized.TO Lab v7.0.0+dev0 (Draco) v7.0.0 Official Release, EDS disabled, Awaiting enable command.
+1980-012-14:03:20.55304 CI_LAB listening on UDP port: 1234
+EVS Port1 1980-012-14:03:20.55303 66/1/CI_LAB 3: CI Lab Initialized.CI Lab App v7.0.0+dev0 (Draco) v7.0.0 Official Release, EDS disabled
+1980-012-14:03:20.60238 CFE_ES_Main: CFE_ES_Main entering APPS_INIT state
+1980-012-14:03:20.60239 CFE_ES_Main: CFE_ES_Main entering OPERATIONAL state
+EVS Port1 1980-012-14:03:21.05210 66/1/CFE_TBL 18: Table Registry entry for 'SCH_LAB.Schedule' will be telemetered
+EVS Port1 1980-012-14:03:21.00001 66/1/CFE_TIME 21: Stop FLYWHEEL
+EVS Port1 1980-012-14:03:22.19970 66/1/CFE_TBL 18: Table Registry entry for 'SCH_LAB.Schedule' will be telemetered
+1980-012-14:03:22.70669 CFE_ES_RunExceptionScan: ExceptionID 0x1110000 in TaskID 0: Caught Signal 15
+1980-012-14:03:22.70670 CFE_ES_RunExceptionScan: Processor Reset count not reached (0/2)
+CFE_PSP: Exiting cFE with PROCESSOR Reset status.
+
+CFE_PSP: Shutdown initiated - Exiting cFE
+CI delete callback -- Closing CI Network socket.
+TO delete callback -- Closing TO Network socket.

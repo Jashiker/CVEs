@@ -1,78 +1,119 @@
-# apps/ci_lab/fsw/src/ci_lab_app.c
+nasa/cFS v7.0.0 CI_LAB affected source
+apps/ci_lab/fsw/src/ci_lab_app.c sha256=5d338097403d38005d514cc1790c58ca4750d6c71262fe321219c323601ffbd6
+apps/ci_lab/fsw/src/ci_lab_passthru_decode.c sha256=97e5bf9442fae514d224402dd02281989bf79c89e0828511bb905a1e76f14a4d
 
-  214: void CI_LAB_ReadUpLink(void)
-  215: {
-  216:     int   i;
-  217:     int32 OsStatus;
-  218: 
-  219:     CFE_Status_t     CfeStatus;
-  220:     CFE_SB_Buffer_t *SBBufPtr;
-  221: 
-  222:     for (i = 0; i <= CI_LAB_PLATFORM_MAX_INGEST_PKTS; i++)
-  223:     {
-  224:         if (CI_LAB_Global.NetBufPtr == NULL)
-  225:         {
-  226:             CI_LAB_GetInputBuffer(&CI_LAB_Global.NetBufPtr, &CI_LAB_Global.NetBufSize);
-  227:         }
-  228: 
-  229:         if (CI_LAB_Global.NetBufPtr == NULL)
-  230:         {
-  231:             break;
-  232:         }
-  233: 
-  234:         OsStatus = OS_SocketRecvFrom(CI_LAB_Global.SocketID, CI_LAB_Global.NetBufPtr, CI_LAB_Global.NetBufSize,
-  235:                                      &CI_LAB_Global.SocketAddress, CI_LAB_PLATFORM_UPLINK_RECEIVE_TIMEOUT);
-  236:         if (OsStatus > 0)
-  237:         {
-  238:             CFE_ES_PerfLogEntry(CI_LAB_SOCKET_RCV_PERF_ID);
-  239:             CfeStatus = CI_LAB_DecodeInputMessage(CI_LAB_Global.NetBufPtr, OsStatus, &SBBufPtr);
-  240:             if (CfeStatus != CFE_SUCCESS)
-  241:             {
-  242:                 CI_LAB_Global.HkTlm.Payload.IngestErrors++;
-  243:             }
-  244:             else
-  245:             {
-  246:                 CI_LAB_Global.HkTlm.Payload.IngestPackets++;
-  247:                 CfeStatus = CFE_SB_TransmitBuffer(SBBufPtr, false);
-  248:             }
+--- apps/ci_lab/fsw/src/ci_lab_app.c:214-256 ---
+  214  void CI_LAB_ReadUpLink(void)
+  215  {
+  216      int   i;
+  217      int32 OsStatus;
+  218  
+  219      CFE_Status_t     CfeStatus;
+  220      CFE_SB_Buffer_t *SBBufPtr;
+  221  
+  222      for (i = 0; i <= CI_LAB_PLATFORM_MAX_INGEST_PKTS; i++)
+  223      {
+  224          if (CI_LAB_Global.NetBufPtr == NULL)
+  225          {
+  226              CI_LAB_GetInputBuffer(&CI_LAB_Global.NetBufPtr, &CI_LAB_Global.NetBufSize);
+  227          }
+  228  
+  229          if (CI_LAB_Global.NetBufPtr == NULL)
+  230          {
+  231              break;
+  232          }
+  233  
+  234          OsStatus = OS_SocketRecvFrom(CI_LAB_Global.SocketID, CI_LAB_Global.NetBufPtr, CI_LAB_Global.NetBufSize,
+  235                                       &CI_LAB_Global.SocketAddress, CI_LAB_PLATFORM_UPLINK_RECEIVE_TIMEOUT);
+  236          if (OsStatus > 0)
+  237          {
+  238              CFE_ES_PerfLogEntry(CI_LAB_SOCKET_RCV_PERF_ID);
+  239              CfeStatus = CI_LAB_DecodeInputMessage(CI_LAB_Global.NetBufPtr, OsStatus, &SBBufPtr);
+  240              if (CfeStatus != CFE_SUCCESS)
+  241              {
+  242                  CI_LAB_Global.HkTlm.Payload.IngestErrors++;
+  243              }
+  244              else
+  245              {
+  246                  CI_LAB_Global.HkTlm.Payload.IngestPackets++;
+  247                  CfeStatus = CFE_SB_TransmitBuffer(SBBufPtr, false);
+  248              }
+  249              CFE_ES_PerfLogExit(CI_LAB_SOCKET_RCV_PERF_ID);
+  250  
+  251              if (CfeStatus == CFE_SUCCESS)
+  252              {
+  253                  /* Set NULL so a new buffer will be obtained next time around */
+  254                  CI_LAB_Global.NetBufPtr  = NULL;
+  255                  CI_LAB_Global.NetBufSize = 0;
+  256              }
 
-# apps/ci_lab/fsw/src/ci_lab_passthru_decode.c
-
-   76: CFE_Status_t CI_LAB_DecodeInputMessage(void *SourceBuffer, size_t SourceSize, CFE_SB_Buffer_t **DestBufferOut)
-   77: {
-   78:     CFE_SB_Buffer_t *MsgBufPtr;
-   79:     CFE_MSG_Size_t   MsgSize;
-   80:     CFE_Status_t     Status;
-   81: 
-   82:     if (SourceSize < sizeof(CFE_MSG_CommandHeader_t))
-   83:     {
-   84:         MsgBufPtr = NULL;
-   85:         Status    = CFE_STATUS_WRONG_MSG_LENGTH;
-   86: 
-   87:         CFE_EVS_SendEvent(CI_LAB_INGEST_LEN_ERR_EID, CFE_EVS_EventType_ERROR,
-   88:                           "CI: cmd dropped, bad packet length=%lu\n", (unsigned long)SourceSize);
-   89:     }
-   90:     else
-   91:     {
-   92:         MsgBufPtr = SourceBuffer;
-   93: 
-   94:         /* Check the size from within the header itself, compare against network buffer size */
-   95:         CFE_MSG_GetSize(&MsgBufPtr->Msg, &MsgSize);
-   96: 
-   97:         if (MsgSize > SourceSize)
-   98:         {
-   99:             Status = CFE_STATUS_WRONG_MSG_LENGTH;
-  100: 
-  101:             CFE_EVS_SendEvent(CI_LAB_INGEST_LEN_ERR_EID, CFE_EVS_EventType_ERROR,
-  102:                               "CI: cmd dropped - length mismatch, %lu (hdr) / %lu (packet)\n", (unsigned long)MsgSize,
-  103:                               (unsigned long)SourceSize);
-  104:         }
-  105:         else
-  106:         {
-  107:             Status = CFE_SUCCESS;
-  108:         }
-  109:     }
-  110: 
-  111:     *DestBufferOut = MsgBufPtr;
-  112: 
-  113:     return Status;
+--- apps/ci_lab/fsw/src/ci_lab_passthru_decode.c:37-105 ---
+   37   * is expected to be a direct instance of the CFE_MSG_Message_t base,
+   38   * and thus something can be sent directly to SB.
+   39   *
+   40   * Instead of using an intermediate buffer, just get a buffer from
+   41   * SB and put it directly in there.  This reduces copying.
+   42   * ---------------------------------------
+   43   */
+   44  CFE_Status_t CI_LAB_GetInputBuffer(void **BufferOut, size_t *SizeOut)
+   45  {
+   46      CFE_SB_Buffer_t *IngestBuffer;
+   47      const size_t     IngestSize = CI_LAB_PLATFORM_MAX_INGEST;
+   48  
+   49      IngestBuffer = CFE_SB_AllocateMessageBuffer(IngestSize);
+   50      if (IngestBuffer == NULL)
+   51      {
+   52          *BufferOut = NULL;
+   53          *SizeOut   = 0;
+   54  
+   55          CFE_EVS_SendEvent(CI_LAB_INGEST_ALLOC_ERR_EID, CFE_EVS_EventType_ERROR, "CI_LAB: buffer allocation failed\n");
+   56  
+   57          return CFE_SB_BUF_ALOC_ERR;
+   58      }
+   59  
+   60      *BufferOut = IngestBuffer;
+   61      *SizeOut   = IngestSize;
+   62  
+   63      return CFE_SUCCESS;
+   64  }
+   65  
+   66  /*
+   67   * ---------------------------------------
+   68   * In a "passthrough" configuration - the data from the network
+   69   * is expected to be a direct instance of the CFE_MSG_Message_t base,
+   70   * and thus something can be sent directly to SB.
+   71   *
+   72   * This just does a simple sanity check on the message size.  But
+   73   * otherwise, the source buffer is used directly as the output buffer.
+   74   * ---------------------------------------
+   75   */
+   76  CFE_Status_t CI_LAB_DecodeInputMessage(void *SourceBuffer, size_t SourceSize, CFE_SB_Buffer_t **DestBufferOut)
+   77  {
+   78      CFE_SB_Buffer_t *MsgBufPtr;
+   79      CFE_MSG_Size_t   MsgSize;
+   80      CFE_Status_t     Status;
+   81  
+   82      if (SourceSize < sizeof(CFE_MSG_CommandHeader_t))
+   83      {
+   84          MsgBufPtr = NULL;
+   85          Status    = CFE_STATUS_WRONG_MSG_LENGTH;
+   86  
+   87          CFE_EVS_SendEvent(CI_LAB_INGEST_LEN_ERR_EID, CFE_EVS_EventType_ERROR,
+   88                            "CI: cmd dropped, bad packet length=%lu\n", (unsigned long)SourceSize);
+   89      }
+   90      else
+   91      {
+   92          MsgBufPtr = SourceBuffer;
+   93  
+   94          /* Check the size from within the header itself, compare against network buffer size */
+   95          CFE_MSG_GetSize(&MsgBufPtr->Msg, &MsgSize);
+   96  
+   97          if (MsgSize > SourceSize)
+   98          {
+   99              Status = CFE_STATUS_WRONG_MSG_LENGTH;
+  100  
+  101              CFE_EVS_SendEvent(CI_LAB_INGEST_LEN_ERR_EID, CFE_EVS_EventType_ERROR,
+  102                                "CI: cmd dropped - length mismatch, %lu (hdr) / %lu (packet)\n", (unsigned long)MsgSize,
+  103                                (unsigned long)SourceSize);
+  104          }
+  105          else

@@ -1,20 +1,73 @@
 {
-  "binary_sha256": "abbc4bd528d7aab5f6146767a01647dc5fc64bdd893cec4ab5fd1ae26f40b927",
-  "campaign_id": "cfs-7.0.0-core-qemu-20261225T160002Z-07b97ae9",
-  "cwe": "CWE-20 / CWE-284",
+  "captured_output_sha256": "7de2c1a790949999098692ebd8b65ac3ff6bd7bcae6020efea77b240ebd2f439",
+  "cwe": [
+    "CWE-670",
+    "CWE-778"
+  ],
+  "docker_captured_output_sha256": "851d05a170c066ca81621fef907800f9eef0ca070c97f85c33fe149cc901f7ee",
+  "docker_verification_sha256": "a24ed3e30958e8c007a26f00806edc1b6ee56327455f2a3016356f6edf366a64",
   "finding": "NASA-EVS-CROSS-CONTEXT-TYPE-ENABLE",
-  "novelty": "No exact public issue or CVE found during GitHub/nasa-cFE and CVE/VulDB searches.",
+  "fix_diff_sha256": "05544228098f70d173c930df64a8daf001d2e7dd564b50893ad9340d86d7ee25",
+  "frames_sha256": "d06847e5ee4aaaae5aa039ead8a50099c52a535570630108d01c69787ffc4626",
+  "manifest_sha256": "ca38a572de75bfe7956d3dd340c8567271df1aff5570567c9f7cba3045ce718f",
   "poc_id": "P001",
-  "poc_sha256": "5841d74c85600dc1b5082bc180626af49ea92664975107bb1d1559f2e7a808f7",
+  "poc_record_sha256": "e9f3af2405fdb7f343955f911f76e1589dde7e2f837ee9670f2a6dc541e4dd5d",
+  "poc_sha256": "8a4b242aeb26ecdb890047c350425b1765f0c4df9f9ce581e0bc1a98c90950bd",
   "product": "Core Flight System (cFS)",
-  "qemu_image": "cfs-qemu:7.0.0",
+  "replay_records_sha256": "37995f0e31f3abcb2f9c273443fdcac06107a0ecd97706ef5cef31baef36de3a",
   "severity": "low",
-  "source": "cfe/modules/evs/fsw/src/cfe_evs_utils.c",
-  "source_sha256": "3d86fe0c441da2f9c061e748f561ccb5902324ebf4397cd26aba46ef6a945295",
-  "target": "cfs-7.0.0-core-qemu",
-  "title": "EVS event-type filtering uses the caller context instead of the target application",
-  "upstream_dev_commit": "83c80b5ac22e176d9574298a5733adfec8992cbe",
+  "source": [
+    {
+      "path": "cfe/modules/evs/fsw/src/cfe_evs.c",
+      "sha256": "2f8e1fb15f9bab0eed55eed8c25bdb2b3cbc81f268e99623ecaddb90ca2058d8"
+    },
+    {
+      "path": "cfe/modules/evs/fsw/src/cfe_evs_utils.c",
+      "sha256": "3d86fe0c441da2f9c061e748f561ccb5902324ebf4397cd26aba46ef6a945295"
+    },
+    {
+      "path": "cfe/modules/evs/fsw/src/cfe_evs_task.c",
+      "sha256": "2c312632be5924a73c5f7dcd56cb5e1832402c2f1b5b69b901da531fef0361d2"
+    },
+    {
+      "path": "cfe/modules/tbl/fsw/src/cfe_tbl_task_cmds.c",
+      "sha256": "9c16fc5f4851817b557f359ca3c025276338ae078b79b6314cdd0fd2d050922b"
+    }
+  ],
+  "status": "DYNAMIC_BEHAVIOR_CONFIRMED",
+  "target": "upstream nasa/cFS v7.0.0 native pc-linux simulation",
+  "title": "EVS event filtering uses the caller task context instead of the supplied AppID",
+  "upstream": {
+    "bundle_commit": "b4ec679b2fd9d825610515ceb186cbfa80c60cfc",
+    "repository": "https://github.com/nasa/cFS",
+    "submodules": {
+      "apps/ci_lab": "21868fb7bc250497d4691580515e7dcf53d595b4",
+      "apps/sample_app": "068f75639c84788db396b1568a5cb65d13f792a3",
+      "apps/sch_lab": "c8396121e5ca6c76f7a1aba70b054e12af407cde",
+      "apps/to_lab": "e9893d43ef5b4ad303cbdf5bc1f095f5e4419f33",
+      "cfe": "215e2243735c2e2465fcf8629c29af5ba22d4d33",
+      "libs/sample_lib": "beb74d4233232ae0e81321947f2a74d9dfa287b8",
+      "osal": "24c864161a7ab2d6ffbd1e0bc2f75df5f1c43057",
+      "psp": "623fc3e5c6aa87ec468c643372b263193af1e4aa",
+      "tools/cFS-GroundSystem": "2e004a6fba134c586f240f2c787605a6488af327",
+      "tools/elf2cfetbl": "da72f6160d7a9da5d1895135d1ce3adf20b84ae4",
+      "tools/tblCRCTool": "5d56ef0709451f30a17c430f5cad6fb0e986a388"
+    },
+    "tag": "v7.0.0"
+  },
   "vendor": "NASA",
-  "verification": "host-validated; 3/3 fresh Docker/QEMU replays triggered",
+  "verification": {
+    "docker_exit_code": 0,
+    "docker_image_built_and_run": true,
+    "docker_image_id": "sha256:d67e148174b7d354d86d7477696ee79c806b4b1e3b2f91299400ad6ec2d8d5a0",
+    "fresh_native_replays": 5,
+    "gdb_required": false,
+    "method": "black-box EVS/TBL replay against unmodified upstream nasa/cFS v7.0.0 native build, plus temporary source differential",
+    "passed_native_replays": 5,
+    "private_assets_required": false,
+    "qemu_required": false,
+    "source_differential_reproduced": true,
+    "verified_at_utc": "2026-12-30T00:39:53.763957+00:00"
+  },
   "version": "7.0.0"
 }

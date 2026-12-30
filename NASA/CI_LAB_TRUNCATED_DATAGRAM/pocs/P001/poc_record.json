@@ -1,19 +1,54 @@
 {
-  "control_ok": true,
-  "expected": "Oversized UDP datagrams are rejected or explicitly reported as truncated; a retained prefix must not be accepted as a complete valid command.",
-  "frames_sha256": "493c04bbe6400008f9b9dfb3d7f73a836f10c3e3d80f5c69cb89bfb576a5123f",
-  "observed": "A 769-byte UDP datagram is reduced to SourceSize=768, accepted with IngestPackets +1 and no IngestErrors change, and executes exactly one CI_LAB NOOP (CommandCounter +1).",
-  "oracle": "validation_bypass",
+  "captured_output_sha256": "e58deb3ef16e80def75b3dbbe7c9da43b1c12f7d472692f0873119fe5c0dcc15",
+  "command": "CFS_BUILD_DIR=<upstream-v7.0.0-build-native> ./run.sh --local --quiet-output",
+  "duration_seconds": 3.416,
+  "executed_at_utc": "2026-12-30T00:16:19.038471+00:00",
+  "exit_code": 0,
   "poc_id": "P001",
-  "poc_sha256": "abc1e1c9474854eb13366dbd2db4644a8dc007c190c536120d4977ec6e5d77c3",
-  "poc_type": "script",
-  "replay_count": 6,
-  "replay_successes": 6,
-  "replayable": true,
-  "source": "apps/ci_lab/fsw/src/ci_lab_app.c",
-  "source_sha256": "5d338097403d38005d514cc1790c58ca4750d6c71262fe321219c323601ffbd6",
-  "target": "cfs-7.0.0-core-qemu",
-  "tool": "miner.poc_runner",
-  "triggered": true,
-  "verdict": "triggered"
+  "predicate": true,
+  "result": {
+    "checks": {
+      "core_reported_operational": true,
+      "normal_and_retained_prefix_noop_events": true,
+      "truncation_event_observed": true
+    },
+    "error": null,
+    "evidence": {
+      "matched_lines": [
+        "1980-012-14:03:20.55332 CFE_ES_Main: CFE_ES_Main entering OPERATIONAL state",
+        "EVS Port1 1980-012-14:03:21.00309 66/1/CI_LAB 5: CI: NOOP command. Version 7.0.0.0",
+        "EVS Port1 1980-012-14:03:21.50242 66/1/CI_LAB 5: CI: NOOP command. Version 7.0.0.0",
+        "EVS Port1 1980-012-14:03:21.15301 66/1/CI_LAB 8: CI: cmd dropped - length mismatch, 769 (hdr) / 768 (packet)",
+        "EVS Port1 1980-012-14:03:21.15304 66/1/CI_LAB 10: CI_LAB: Ingest failed, status=-939524094"
+      ],
+      "noop_event_count": 2,
+      "truncation_event_count": 1
+    },
+    "frames": {
+      "normal_noop": {
+        "ccsds_declared_length": 8,
+        "prefix_hex": "1884c00100010000",
+        "sha256": "9ce94f3c1f516638de2eb382fcbaeb1dbc63b152524beeae6b69878d4bfb6918",
+        "udp_length": 8
+      },
+      "oversized_declared_769": {
+        "ccsds_declared_length": 769,
+        "prefix_hex": "1884c00302fa0000",
+        "sha256": "61c518901e283d43ff42d7bada493425d9383118a510b7e2567508016d84b5e3",
+        "udp_length": 769
+      },
+      "oversized_noop_prefix": {
+        "ccsds_declared_length": 8,
+        "prefix_hex": "1884c00200010000",
+        "sha256": "48f52fdcaf1506e94950c1fda3dfa35f9ffda8eb05deea1b558e56348f458887",
+        "udp_length": 769
+      }
+    },
+    "predicate": true,
+    "reproduction": {
+      "poc_sha256": "8f0c57365937af7b84e4ecb8863163ee9bf0465d0006ade4554bfdae2d9b65c6",
+      "target": "upstream nasa/cFS v7.0.0, native pc-linux build",
+      "udp_endpoint": "127.0.0.1:1234"
+    }
+  }
 }

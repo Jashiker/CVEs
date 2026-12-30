@@ -1,47 +1,35 @@
 {
-  "hypothesis_id": "time_events-evs-cross-context-type-enable",
-  "frames": [
-    {
-      "sequence": 0,
-      "endpoint": "cfs-command-udp",
-      "frame_hex": "1801c000001706db4346455f455653000000000000000000000000000400",
-      "delay_ms": 0
+  "frames": {
+    "dump_registry_trigger": {
+      "ccsds_declared_length": 72,
+      "function_code": 6,
+      "hex": "1804c003004106002f63662f72656764756d702e62696e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "sha256": "581eaf3f514595ffe9589b969124668dc07b1db28d325a2da4015d2b9bf035ac",
+      "udp_length": 72
     },
-    {
-      "sequence": 1,
-      "endpoint": "cfs-command-udp",
-      "frame_hex": "1801c000001706db4346455f455653000000000000000000000000000200",
-      "delay_ms": 1000
+    "enable_cfe_tbl_debug": {
+      "ccsds_declared_length": 30,
+      "function_code": 5,
+      "hex": "1801c001001705004346455f54424c000000000000000000000000000100",
+      "sha256": "75519f0a023db06d056bd4f1b336793cc4ba39fded4fab3e790887d548fd3b7d",
+      "udp_length": 30
     },
-    {
-      "sequence": 2,
-      "endpoint": "cfs-command-udp",
-      "frame_hex": "1803c00300010000",
-      "delay_ms": 1000
+    "send_registry_control_after": {
+      "ccsds_declared_length": 48,
+      "function_code": 7,
+      "hex": "1804c004002907005343485f4c41422e5363686564756c65000000000000000000000000000000000000000000000000",
+      "sha256": "f2072717297da8e1602576372612c356a5fb18dd862da5536aafeb15e163c345",
+      "udp_length": 48
     },
-    {
-      "sequence": 3,
-      "endpoint": "cfs-command-udp",
-      "frame_hex": "1803c00400010000",
-      "delay_ms": 1000
-    },
-    {
-      "sequence": 4,
-      "endpoint": "cfs-command-udp",
-      "frame_hex": "1801c000001706db4346455f455653000000000000000000000000000200",
-      "delay_ms": 1000
-    },
-    {
-      "sequence": 5,
-      "endpoint": "cfs-command-udp",
-      "frame_hex": "1803c00500010000",
-      "delay_ms": 1000
-    },
-    {
-      "sequence": 6,
-      "endpoint": "cfs-command-udp",
-      "frame_hex": "1803c00500010000",
-      "delay_ms": 1000
+    "send_registry_control_before": {
+      "ccsds_declared_length": 48,
+      "function_code": 7,
+      "hex": "1804c002002907005343485f4c41422e5363686564756c65000000000000000000000000000000000000000000000000",
+      "sha256": "191506fd0c4962ac267a66fdcf8f2fca836b9b05561b509fd8e77ef056d09cd6",
+      "udp_length": 48
     }
-  ]
+  },
+  "schema": 1,
+  "target": "nasa/cFS v7.0.0 EVS + TBL on native pc-linux",
+  "udp_endpoint": "127.0.0.1:1234"
 }

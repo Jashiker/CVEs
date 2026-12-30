@@ -1,5 +1,10 @@
 {
-  "oracle": "validation_bypass",
-  "expected": "With caller CFE_SB enabled, two identical injected EVS-targeted informational events (event 4, APPID 1114114) are logged; after CFE_SB disables INFORMATION, the third identical event is suppressed. The normal SB event-4 control is logged once in each enabled phase.",
-  "timeout_ms": 60000
+  "exit_zero_only_when": [
+    "the core reports CFE_ES_Main entering OPERATIONAL state",
+    "two CFE_TBL event 18 DEBUG control events appear before and after the dump",
+    "the /cf/regdump.bin file completes and contains SAMPLE_APP, TO_LAB, and SCH_LAB registry records",
+    "the CFE_TBL event 15 or 22 completion event attributed to the ES background callback does not appear"
+  ],
+  "root_cause_expected": "EVS_IsFiltered ignores its target AppDataPtr for event-type enable and resolves the current background task context instead",
+  "schema": 1
 }
